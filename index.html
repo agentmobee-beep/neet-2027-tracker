@@ -75,15 +75,7 @@ label.lab{display:block;font-size:15px;font-weight:700;color:var(--dim);margin:1
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 @media(max-width:480px){.grid4{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr 1fr}}
-.ch-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
-.ch-row:last-child{border-bottom:0}
-.ch-name{background:none;border:0;text-align:left;padding:10px 0;font-weight:600;flex:1;min-width:0}
 .tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--surface2);color:var(--dim);margin-left:6px;vertical-align:2px}
-.status-btn{flex:0 0 auto;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:700;padding:10px 16px;min-width:96px}
-.status-btn.doing{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
-.status-btn.done{background:var(--accent);color:var(--on-accent)}
-.details{background:var(--surface2);border-radius:12px;padding:14px;margin:4px 0 12px}
-.group-title{font-size:15px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--dim);margin:18px 0 4px}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));z-index:20}
 nav.tabs button{background:none;border:0;padding:8px 4px;font-size:15px;font-weight:700;color:var(--dim);min-height:62px}
 nav.tabs button .ic{display:block;line-height:0;margin-bottom:3px}
@@ -127,9 +119,6 @@ a.ext{color:var(--accent);font-weight:700}
 .dot.today-dot{outline:2px solid var(--warn);outline-offset:1px}
 .timer-big{font-size:34px;font-weight:800;letter-spacing:.02em}
 .score-bar-row{display:grid;grid-template-columns:86px 1fr 56px;gap:10px;align-items:center;margin-top:10px}
-.mode-toggle{display:flex;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--surface);margin-bottom:14px}
-.mode-toggle button{flex:1;border:0;background:transparent;padding:14px 10px;font-weight:800;color:var(--dim);min-height:56px}
-.mode-toggle button.on{background:var(--accent);color:var(--on-accent)}
 .simple-count{font-size:26px;font-weight:800;letter-spacing:-.01em;margin:2px 0 4px}
 .simple-subj{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 4px}
 .simple-subj .chip{text-align:left;line-height:1.3}
@@ -169,7 +158,7 @@ a.ext{color:var(--accent);font-weight:700}
 .pyq-tag{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px}
 .pyq-review-q{border-top:1px solid var(--border);padding:16px 0}
 .pyq-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-@media(max-width:480px){.pyq-btn{min-width:70px;padding:8px 6px}.status-btn{min-width:84px;padding:10px 8px}}
+@media(max-width:480px){.pyq-btn{min-width:70px;padding:8px 6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* ---------- premium minimal layer ----------
    Deep ink navy + warm ivory, one emerald-teal accent, soft gold
@@ -210,7 +199,6 @@ input[type=text],input[type=number],input[type=date],input[type=time],select,tex
 .tick{border-width:1.5px}
 .target-slot,.plan-item{padding:12px 0}
 .slot-num{background:var(--accent-soft);color:var(--accent)}
-.mode-toggle{border-radius:16px;background:var(--surface2)}
 .simple-tick{border-width:2px;border-radius:14px}
 .group-title{letter-spacing:.1em}
 nav.tabs{background:var(--surface);box-shadow:0 -10px 28px -18px rgba(15,23,42,.35)}
@@ -272,17 +260,13 @@ label.lab{color:var(--dim)}
 .pill.warn{background:var(--warn-soft);color:var(--warn)}
 .note{background:var(--warn-soft);color:#F7D9A0;border:1px solid #4A3A14}
 .tag{background:var(--surface2);color:var(--dim)}
-.details,.unit-chapters{background:var(--bg);border:1px solid var(--border)}
-.group-title{color:var(--dim)}
+.unit-chapters{background:var(--bg);border:1px solid var(--border)}
 .tick{width:44px;height:44px;border:2px solid #3D5175;background:transparent;color:transparent}
 .tick.done{background:var(--accent);border-color:var(--accent);color:#fff}
 .plan-item.done-row,.target-slot.done-row{background:var(--accent-soft);border-radius:12px;padding-left:8px;padding-right:8px}
 .plan-item.done-row .grow b,.target-slot.done-row .grow b{color:#B9E8CF;text-decoration:line-through}
 .slot-num{background:var(--surface2);color:var(--sky)}
 .empty-slot .slot-num{background:var(--surface2);color:var(--dim)}
-.mode-toggle{background:var(--surface);border-color:var(--border);border-radius:999px;padding:4px}
-.mode-toggle button{border-radius:999px;color:var(--dim);min-height:48px}
-.mode-toggle button.on{background:var(--sky);color:var(--on-sky)}
 .segmented{display:flex;background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:4px;margin-bottom:12px}
 .segmented button{flex:1;border:0;background:transparent;color:var(--dim);font-weight:700;border-radius:999px;padding:11px 6px;min-height:48px}
 .segmented button.on{background:var(--sky);color:var(--on-sky)}
@@ -304,7 +288,7 @@ label.lab{color:var(--dim)}
 .si-subject-counts .green{color:var(--accent)}
 .si-subject-counts .amber{color:var(--warn)}
 .si-subject .bar{margin-bottom:8px}
-.simple-row{min-height:70px;gap:12px;padding:10px 8px;border-bottom:1px solid var(--border);border-radius:12px}
+.simple-row{gap:12px;padding:7px 8px;border-bottom:1px solid var(--border);border-radius:12px}
 .simple-row.is-done{background:#0E2A22}
 .simple-tick{width:38px;height:38px;min-height:38px;border-radius:50%;border:2px solid #3D5175;background:transparent;color:#fff;font-size:20px}
 .simple-tick.done{background:var(--accent);border-color:var(--accent)}
@@ -315,12 +299,6 @@ label.lab{color:var(--dim)}
 .si-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 0 auto}
 .state-tag{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--warn)}
 .state-tag.done{color:var(--accent)}
-.ch-row{min-height:70px;padding:10px 8px;border-radius:12px}
-.ch-row.is-done{background:#0E2A22}
-.ch-row.is-done .ch-name{color:#B9E8CF;text-decoration:line-through}
-.status-btn{border-color:var(--sky);color:var(--sky);min-width:92px}
-.status-btn.doing{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
-.status-btn.done{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .pyq-btn{border-color:var(--border);background:var(--surface2);color:var(--sky)}
 .pyq-btn.done{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .pyq-btn.soon{background:transparent;color:var(--dim)}
@@ -355,22 +333,22 @@ nav.tabs button.on{color:var(--sky);box-shadow:inset 0 2px 0 var(--accent)}
 .pyq-opt.wrong{border-color:var(--warn);background:var(--warn-soft)}
 .pyq-tag{background:#12283F;color:var(--sky)}
 .pyq-review-q{border-top-color:var(--border)}
-@media(max-width:480px){.wrap{padding:14px 12px 26px}.card{padding:16px}.si-subject{padding:14px 12px 6px}.cd-days{font-size:52px}.si-stat-num{font-size:28px}.pyq-btn{min-width:66px}.status-btn{min-width:82px}}
+@media(max-width:480px){.wrap{padding:14px 12px 26px}.card{padding:16px}.si-subject{padding:14px 12px 6px}.cd-days{font-size:52px}.si-stat-num{font-size:28px}.pyq-btn{min-width:66px}}
 
 
 /* ---------- three goal circles + compact subjects ---------- */
-.simple-row,.ch-row{flex-direction:column;align-items:stretch;gap:0}
-.simple-row.is-partial,.ch-row.is-partial{background:#101E33}
+.simple-row{flex-direction:column;align-items:stretch;gap:0}
+.simple-row.is-partial{background:#101E33}
 .chapter-head{display:flex;align-items:flex-start;gap:10px}
 .chapter-head .grow{min-width:0}
-.chapter-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
-.chapter-foot .pyq-btn{min-height:48px}
-.chapter-foot .foot-note{font-size:13px;color:var(--dim)}
-.goal-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.goal-btn{display:flex;flex-direction:column;align-items:center;gap:5px;background:transparent;border:1px solid var(--border);border-radius:14px;padding:9px 4px 8px;min-height:96px;color:var(--dim)}
-.goal-label{font-size:13px;font-weight:800;line-height:1.2;text-align:center;color:var(--text);min-height:32px;display:flex;align-items:center}
-.goal-circle{width:38px;height:38px;border-radius:50%;border:2px solid #3D5175;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff;background:transparent}
-.goal-state{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--warn)}
+.chapter-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;flex-wrap:wrap}
+.chapter-foot .pyq-btn{min-height:40px;padding:5px 9px;font-size:13px}
+.chapter-foot .foot-note{font-size:12px;color:var(--dim)}
+.goal-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
+.goal-btn{display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;border:1px solid var(--border);border-radius:10px;padding:5px 3px 5px;min-height:58px;color:var(--dim)}
+.goal-label{font-size:11px;font-weight:800;line-height:1.15;text-align:center;color:var(--text);min-height:13px;display:flex;align-items:center}
+.goal-circle{width:22px;height:22px;border-radius:50%;border:2px solid #3D5175;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff;background:transparent}
+.goal-state{font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--warn)}
 .goal-btn.done{background:var(--accent-soft);border-color:var(--accent)}
 .goal-btn.done .goal-circle{background:var(--accent);border-color:var(--accent)}
 .goal-btn.done .goal-state{color:var(--accent)}
@@ -389,14 +367,12 @@ nav.tabs button.on{color:var(--sky);box-shadow:inset 0 2px 0 var(--accent)}
 .si-subject-counts{font-size:13px;margin:0 0 6px}
 .si-chevron{font-size:16px}
 .subj-row{margin-top:6px;font-size:14px}
-.mode-toggle{padding:3px;margin-bottom:10px}
-.mode-toggle button{min-height:48px;padding:8px 10px;font-size:14px}
 .segmented button{min-height:48px;padding:8px 6px;font-size:14px}
-@media(max-width:480px){.si-subject{padding:10px 12px 4px}.goal-btn{min-height:94px;padding:8px 2px 7px}.goal-label{font-size:12.5px}}
+@media(max-width:480px){.si-subject{padding:10px 12px 4px}.goal-btn{min-height:58px;padding:5px 2px}.goal-label{font-size:11px}}
 nav.tabs{grid-template-columns:.9fr .9fr 1.55fr .8fr}
 nav.tabs button{font-size:13px;line-height:1.15;padding:8px 2px 7px;min-height:64px}
 nav.tabs button svg{width:21px;height:21px}
-/* compact icons (~40% smaller); goal tick circles stay big */
+/* compact icons (~40% smaller) */
 nav.tabs button svg{width:15px;height:15px}
 nav.tabs button{min-height:56px}
 .menu-item{padding:12px 14px;margin-bottom:8px}
@@ -439,6 +415,7 @@ var CONFIG = {
   banner: "",
   syllabusSource: "Source: NMC UGMEB NEET (UG) 2026 syllabus. Checked on 19 Dec 2026. The 2027 syllabus is not announced yet.",
   whatsNew: [
+    "Chapters is now only the simple checklist (no second view to choose), and the 3 goal circles are about 40% smaller so more chapters fit on screen",
     "Chapters open first now — Chapters, Today, Full length chapter test, More",
     "Every chapter now has 3 goal circles — Chapter done, NCERT read, Quick PYQ. Tick any one or two; all 3 ticked means the chapter is fully done (partial shows 1/3 or 2/3)",
     "English only now (language switch removed), and subject cards are about 40% smaller so you can see the chapters below",
@@ -448,7 +425,6 @@ var CONFIG = {
     "Live countdown on Today: days, hours and minutes big, seconds tiny",
     "Today's targets: 4 slots on the front page — start with a small target",
     "Add test score button on Today, with your latest score and gap to target",
-    "Simple checklist in Chapters: tick any of the 83 chapters complete — it stays in sync with Detailed view",
     "Calmer Today screen: one Start here card, short checklist",
     "Save backup to Telegram Saved Messages, restore on a new phone",
     "Welcome-back restart after missed days — no guilt, no pile-up",
@@ -487,7 +463,7 @@ var STRINGS = {
       startHere:"Start here",start:"Start",swap:"Swap",about20:"about 20 min",checklist:"Today's checklist",
       doneToday:"Done for today ✓",rest:"Rest / light day",seeProgress:"See my progress",hideProgress:"Hide progress",
       waiting:"Waiting",showMore:"Show {n} more",showLess:"Show less",oneStep:"One step at a time.",
-      simpleChecklist:"Simple checklist",detailed:"Detailed",allLabel:"All",remaining:"Remaining",doneLabel:"Done",
+      allLabel:"All",remaining:"Remaining",doneLabel:"Done",
       tickHint:"Each chapter has 3 goal circles: Chapter done, NCERT read and Quick PYQ. Tick any one or two — all 3 ticked means the chapter is fully done."}
 };
 var CHAPTERS = [["phy-units-measurements", "Units and Measurements", "physics", "Class 11", "11"], ["phy-motion-straight-line", "Motion in a Straight Line", "physics", "Class 11", "11"], ["phy-motion-plane", "Motion in a Plane", "physics", "Class 11", "11"], ["phy-laws-of-motion", "Laws of Motion", "physics", "Class 11", "11"], ["phy-work-energy-power", "Work, Energy and Power", "physics", "Class 11", "11"], ["phy-rotational-motion", "System of Particles and Rotational Motion", "physics", "Class 11", "11"], ["phy-gravitation", "Gravitation", "physics", "Class 11", "11"], ["phy-mechanical-solids", "Mechanical Properties of Solids", "physics", "Class 11", "11"], ["phy-mechanical-fluids", "Mechanical Properties of Fluids", "physics", "Class 11", "11"], ["phy-thermal-properties", "Thermal Properties of Matter", "physics", "Class 11", "11"], ["phy-thermodynamics", "Thermodynamics", "physics", "Class 11", "11"], ["phy-kinetic-theory", "Kinetic Theory", "physics", "Class 11", "11"], ["phy-oscillations", "Oscillations", "physics", "Class 11", "11"], ["phy-waves", "Waves", "physics", "Class 11", "11"], ["phy-electric-charges-fields", "Electric Charges and Fields", "physics", "Class 12", "12"], ["phy-electrostatic-potential", "Electrostatic Potential and Capacitance", "physics", "Class 12", "12"], ["phy-current-electricity", "Current Electricity", "physics", "Class 12", "12"], ["phy-moving-charges-magnetism", "Moving Charges and Magnetism", "physics", "Class 12", "12"], ["phy-magnetism-matter", "Magnetism and Matter", "physics", "Class 12", "12"], ["phy-electromagnetic-induction", "Electromagnetic Induction", "physics", "Class 12", "12"], ["phy-alternating-current", "Alternating Current", "physics", "Class 12", "12"], ["phy-electromagnetic-waves", "Electromagnetic Waves", "physics", "Class 12", "12"], ["phy-ray-optics", "Ray Optics and Optical Instruments", "physics", "Class 12", "12"], ["phy-wave-optics", "Wave Optics", "physics", "Class 12", "12"], ["phy-dual-nature", "Dual Nature of Radiation and Matter", "physics", "Class 12", "12"], ["phy-atoms", "Atoms", "physics", "Class 12", "12"], ["phy-nuclei", "Nuclei", "physics", "Class 12", "12"], ["phy-semiconductor", "Semiconductor Electronics", "physics", "Class 12", "12"], ["phy-experimental-skills", "Experimental Skills", "physics", "Practical", "11-12"], ["chem-basic-concepts", "Some Basic Concepts of Chemistry", "chemistry", "Physical Chemistry", "11"], ["chem-structure-of-atom", "Structure of Atom", "chemistry", "Physical Chemistry", "11"], ["chem-chemical-bonding", "Chemical Bonding and Molecular Structure", "chemistry", "Physical Chemistry", "11"], ["chem-thermodynamics", "Thermodynamics", "chemistry", "Physical Chemistry", "11"], ["chem-solutions", "Solutions", "chemistry", "Physical Chemistry", "12"], ["chem-equilibrium", "Equilibrium", "chemistry", "Physical Chemistry", "11"], ["chem-redox", "Redox Reactions", "chemistry", "Physical Chemistry", "11"], ["chem-electrochemistry", "Electrochemistry", "chemistry", "Physical Chemistry", "12"], ["chem-chemical-kinetics", "Chemical Kinetics", "chemistry", "Physical Chemistry", "12"], ["chem-classification-periodicity", "Classification of Elements and Periodicity in Properties", "chemistry", "Inorganic Chemistry", "11"], ["chem-p-block", "The p-Block Elements", "chemistry", "Inorganic Chemistry", "12"], ["chem-d-f-block", "The d- and f-Block Elements", "chemistry", "Inorganic Chemistry", "12"], ["chem-coordination-compounds", "Coordination Compounds", "chemistry", "Inorganic Chemistry", "12"], ["chem-goc", "Organic Chemistry: Some Basic Principles and Techniques", "chemistry", "Organic Chemistry", "11"], ["chem-purification", "Purification and Characterisation of Organic Compounds", "chemistry", "Organic Chemistry", "11"], ["chem-hydrocarbons", "Hydrocarbons", "chemistry", "Organic Chemistry", "11"], ["chem-haloalkanes", "Haloalkanes and Haloarenes", "chemistry", "Organic Chemistry", "12"], ["chem-alcohols-phenols-ethers", "Alcohols, Phenols and Ethers", "chemistry", "Organic Chemistry", "12"], ["chem-aldehydes-ketones-acids", "Aldehydes, Ketones and Carboxylic Acids", "chemistry", "Organic Chemistry", "12"], ["chem-amines", "Amines", "chemistry", "Organic Chemistry", "12"], ["chem-biomolecules", "Biomolecules", "chemistry", "Organic Chemistry", "12"], ["chem-practical-chemistry", "Principles Related to Practical Chemistry", "chemistry", "Practical Chemistry", "11-12"], ["bot-living-world", "The Living World", "botany", "Class 11", "11"], ["bot-biological-classification", "Biological Classification", "botany", "Class 11", "11"], ["bot-plant-kingdom", "Plant Kingdom", "botany", "Class 11", "11"], ["bot-morphology-flowering", "Morphology of Flowering Plants", "botany", "Class 11", "11"], ["bot-anatomy-flowering", "Anatomy of Flowering Plants", "botany", "Class 11", "11"], ["bot-cell-unit-life", "Cell: The Unit of Life", "botany", "Class 11", "11"], ["bot-cell-cycle", "Cell Cycle and Cell Division", "botany", "Class 11", "11"], ["bot-photosynthesis", "Photosynthesis in Higher Plants", "botany", "Class 11", "11"], ["bot-respiration-plants", "Respiration in Plants", "botany", "Class 11", "11"], ["bot-plant-growth", "Plant Growth and Development", "botany", "Class 11", "11"], ["bot-sexual-reproduction-flowering", "Sexual Reproduction in Flowering Plants", "botany", "Class 12", "12"], ["bot-principles-inheritance", "Principles of Inheritance and Variation", "botany", "Class 12", "12"], ["bot-molecular-basis", "Molecular Basis of Inheritance", "botany", "Class 12", "12"], ["bot-microbes", "Microbes in Human Welfare", "botany", "Class 12", "12"], ["bot-organisms-populations", "Organisms and Populations", "botany", "Class 12", "12"], ["bot-ecosystem", "Ecosystem", "botany", "Class 12", "12"], ["bot-biodiversity", "Biodiversity and Conservation", "botany", "Class 12", "12"], ["zoo-animal-kingdom", "Animal Kingdom", "zoology", "Class 11", "11"], ["zoo-structural-organisation-animals", "Structural Organisation in Animals", "zoology", "Class 11", "11"], ["zoo-biomolecules", "Biomolecules", "zoology", "Class 11", "11"], ["zoo-breathing", "Breathing and Exchange of Gases", "zoology", "Class 11", "11"], ["zoo-body-fluids", "Body Fluids and Circulation", "zoology", "Class 11", "11"], ["zoo-excretory", "Excretory Products and their Elimination", "zoology", "Class 11", "11"], ["zoo-locomotion", "Locomotion and Movement", "zoology", "Class 11", "11"], ["zoo-neural", "Neural Control and Coordination", "zoology", "Class 11", "11"], ["zoo-chemical-coordination", "Chemical Coordination and Integration", "zoology", "Class 11", "11"], ["zoo-human-reproduction", "Human Reproduction", "zoology", "Class 12", "12"], ["zoo-reproductive-health", "Reproductive Health", "zoology", "Class 12", "12"], ["zoo-evolution", "Evolution", "zoology", "Class 12", "12"], ["zoo-human-health-disease", "Human Health and Disease", "zoology", "Class 12", "12"], ["zoo-biotech-principles", "Biotechnology: Principles and Processes", "zoology", "Class 12", "12"], ["zoo-biotech-applications", "Biotechnology and its Applications", "zoology", "Class 12", "12"]];
@@ -1163,8 +1139,8 @@ window.addEventListener("appinstalled",function(){
 });
 
 /* ---------- UI state, toast, undo ---------- */
-var ui={ tab:"chapters", filter:"all", chView:"next", search:"", expanded:null,
-  chMode:"simple", simpleSubject:"all", simpleFilter:"all", simpleSearch:"", simpleCollapsed:{},
+var ui={ tab:"chapters",
+  simpleSubject:"all", simpleFilter:"all", simpleSearch:"", simpleCollapsed:{},
   draft:null, fixMockId:"", fixAddedFor:"", errSubject:"botany", errType:"concept", errFilter:"all",
   onboard:{type:"",target:650,date:EXPECTED_EXAM_DATE}, confirmReset:false, showInstallGuide:false,
   unitExpanded:null, unitFilter:null, syllabusSubject:"physics",
@@ -1729,65 +1705,7 @@ function viewToday(){
   return html;
 }
 
-/* ---------- Chapters ---------- */
-function statusBtn(c){
-  var n=goalCount(c.id), g=goalsOf(c.id), p=peek(c.id);
-  if(n===3) return '<button class="status-btn done" data-act="ch-status" data-arg="'+c.id+'">Done ✓</button>';
-  if(g.chapter) return '<button class="status-btn doing" data-act="ch-status" data-arg="'+c.id+'">Chapter done ✓</button>';
-  if(p&&p.status==="in_progress") return '<button class="status-btn doing" data-act="ch-status" data-arg="'+c.id+'">Mark chapter done</button>';
-  return '<button class="status-btn" data-act="ch-status" data-arg="'+c.id+'">Start</button>';
-}
-function chapterHint(c){
-  var p=peek(c.id); if(!p) return "";
-  if(goalsOf(c.id).chapter&&p.nextRevision){
-    var d=diffDays(todayStr(),p.nextRevision);
-    if(d<=0) return ' · <span class="pill warn">Revise today</span>';
-    if(d===1) return ' · <span class="pill">Revise tomorrow</span>';
-    return ' · <span class="pill">Revise '+fmtDate(p.nextRevision)+"</span>";
-  }
-  var n=goalCount(c.id);
-  if(n>0&&n<3) return ' · <span class="pill warn">'+n+'/3 goals</span>';
-  if(p.status==="in_progress") return ' · <span class="pill warn">Doing</span>';
-  if(p.mastery==="weak") return ' · <span class="pill warn">Weak</span>';
-  return "";
-}
-function chapterRow(c,showSubject){
-  var n=goalCount(c.id), isDone=(n===3);
-  var html='<div class="ch-row'+(isDone?" is-done":(n>0?" is-partial":""))+'">'
-    +'<div class="chapter-head"><button class="ch-name" data-act="ch-expand" data-arg="'+c.id+'">'+esc(c.name)
-    +'<span class="tag">'+(showSubject?subjLabel(c.subject)+" · ":"")+"Class "+esc(c.cls)+"</span>"+chapterHint(c)
-    +(peek(c.id)&&peek(c.id).note?'<div class="small muted">'+esc(peek(c.id).note)+"</div>":"")
-    +"</button>"+stateTagHtml(c.id)+"</div>"
-    +goalRowHtml(c)
-    +'<div class="chapter-foot"><span class="foot-note">Short PYQ session:</span><span style="display:flex;gap:8px;flex-wrap:wrap">'+pyqColumn(c)+statusBtn(c)+"</span></div></div>";
-  if(ui.expanded===c.id) html+=chapterDetails(c);
-  return html;
-}
-function chapterDetails(c){
-  var p=prog(c.id), errs=openErrors(c.id);
-  var acc=p.pyqA>0?Math.round(p.pyqC/p.pyqA*100):null;
-  var html='<div class="details">';
-  var cu=chapterUnit[c.id];
-  if(cu) html+='<p class="small" style="margin:0 0 10px"><span class="pill">Official syllabus</span> '+esc(cu.subject)+" · Unit "+cu.unit+": "+esc(cu.name)+"</p>";
-  html+='<label class="lab" style="margin-top:0">How sure am I?</label><div class="chips">'
-    +[["weak","Low"],["average","Medium"],["strong","High"]].map(function(x){
-        return '<button class="chip'+(p.mastery===x[0]?" on":"")+'" data-act="ch-mastery" data-arg="'+c.id+'" data-val="'+x[0]+'">'+x[1]+"</button>";}).join("")+"</div>";
-  html+='<div class="chips">'
-    +'<button class="chip'+(goalsOf(c.id).ncert?" on":"")+'" data-act="ch-toggle" data-arg="'+c.id+'" data-val="ncert">NCERT read '+(goalsOf(c.id).ncert?"✓":"")+"</button>"
-    +'<button class="chip'+(p.notes?" on":"")+'" data-act="ch-toggle" data-arg="'+c.id+'" data-val="notes">Notes / formulas '+(p.notes?"✓":"")+"</button></div>";
-  html+='<label class="lab">My one-line note</label>'
-    +'<input type="text" value="'+esc(p.note||"")+'" placeholder="e.g. Diagram of nephron — revise" data-change="ch-note" data-arg="'+c.id+'">';
-  html+='<div class="grid2"><div><label class="lab">PYQs attempted</label>'
-    +'<input type="number" min="0" inputmode="numeric" value="'+p.pyqA+'" data-change="pyqA" data-arg="'+c.id+'"></div>'
-    +'<div><label class="lab">PYQs correct</label>'
-    +'<input type="number" min="0" inputmode="numeric" value="'+p.pyqC+'" data-change="pyqC" data-arg="'+c.id+'"></div></div>';
-  if(acc!==null) html+='<p class="small muted">PYQ accuracy: <b>'+acc+"%</b></p>";
-  html+='<p class="small muted" style="margin-bottom:0">Open mistakes in notebook: <b>'+errs+"</b>"
-    +(p.lastRevised?" · Last revised "+fmtDate(p.lastRevised):"")
-    +(p.nextRevision?" · Next revision "+fmtDate(p.nextRevision):"")+"</p>";
-  html+="</div>";
-  return html;
-}
+/* ---------- Chapters (simple checklist only) ---------- */
 function nextFive(){
   var list=[], seen={};
   function push(c){ if(c&&!seen[c.id]&&list.length<5){ seen[c.id]=1; list.push(c); } }
@@ -1800,14 +1718,6 @@ function nextFive(){
     .concat(fresh.filter(function(c){return c[2]!=="botany"&&c[2]!=="zoology";}))
     .forEach(function(c){ push(chapterById[c[0]]); });
   return list;
-}
-/* Simple checklist and Detailed view share ONE state: ticking here
-   sets the same progress status Detailed shows, and vice versa. */
-function chaptersModeToggle(){
-  return '<div class="mode-toggle" role="group" aria-label="Chapters view">'
-    +'<button data-act="ch-mode" data-arg="simple" class="'+(ui.chMode==="simple"?"on":"")+'" aria-pressed="'+(ui.chMode==="simple")+'">'+esc(t("simpleChecklist"))+"</button>"
-    +'<button data-act="ch-mode" data-arg="detailed" class="'+(ui.chMode==="detailed"?"on":"")+'" aria-pressed="'+(ui.chMode==="detailed")+'">'+esc(t("detailed"))+"</button>"
-    +"</div>";
 }
 function simpleChecklistHtml(){
   var stats=subjectStats();
@@ -1894,57 +1804,7 @@ function simpleChecklistHtml(){
   return html;
 }
 function viewChapters(){
-  if(ui.chMode==="simple") return chaptersModeToggle()+simpleChecklistHtml();
-  var q=ui.search.trim().toLowerCase();
-  var started=CHAPTERS.some(function(c){var p=peek(c[0]);return p&&p.status!=="not_started";});
-  var html=chaptersModeToggle();
-  if(ui.unitFilter){
-    html+='<section class="card hero"><b>'+esc(ui.unitFilter.label)+'</b>'
-      +'<p class="small muted" style="margin:4px 0 10px">Showing only this unit\'s chapters.</p>'
-      +'<button class="btn secondary" data-act="unit-clear">Show all chapters</button></section>';
-  }
-  html+='<section class="card"><h2>Next 5 for you</h2>'
-    +(started
-      ? '<p class="muted small" style="margin-top:0">Weak chapters first, then the next new one. Just these five.</p>'
-      : '<p class="muted" style="margin-top:0">Nothing started yet. Pick one chapter. Just one.</p>')
-    +nextFive().map(function(c){return chapterRow(c,true);}).join("")
-    +"</section>";
-  html+='<section class="card"><h2>All 83 chapters</h2>'
-    +'<p class="muted small" style="margin-top:0">Each chapter has 3 goal circles: Chapter done, NCERT read, Quick PYQ — tick any one or two, all 3 means fully done. Revision dates set themselves ('+state.settings.intervals.join("-")+' days). Tap a chapter name for details.</p>'
-    +'<input type="text" id="ch-search" placeholder="Search a chapter…" value="'+esc(ui.search)+'" data-input="search" aria-label="Search a chapter">'
-    +'<div class="chips">'
-    +[["next","Next 5"],["all","All"],["physics","Physics"],["chemistry","Chemistry"],["biology","Biology"],["botany","Botany"],["zoology","Zoology"]]
-      .map(function(x){
-        var on=q||ui.unitFilter?x[0]==="all":ui.chView===x[0];
-        return '<button class="chip'+(on?" on":"")+'" data-act="ch-view" data-arg="'+x[0]+'">'+x[1]+"</button>";}).join("")
-    +"</div>";
-  if(ui.chView==="biology"&&!q&&!ui.unitFilter)
-    html+='<p class="note">Biology is 90 of 180 questions (360 of 720 marks).</p>';
-  if(ui.chView==="next"&&!q&&!ui.unitFilter){
-    html+='<p class="small muted">Pick a subject above to see the full list.</p>'
-      +'<button class="btn secondary" data-act="goto" data-arg="syllabus">Official Syllabus — all 50 units</button>';
-  } else {
-    var view=q||ui.unitFilter?"all":ui.chView;
-    var shown=0;
-    SUBJECTS.forEach(function(s){
-      if(view==="biology"&&s.id!=="botany"&&s.id!=="zoology") return;
-      if(view!=="all"&&view!=="biology"&&view!==s.id) return;
-      var rows=CHAPTERS.map(function(c){return chapterById[c[0]];})
-        .filter(function(c){return c.subject===s.id&&(!q||c.name.toLowerCase().indexOf(q)>=0)
-          &&(!ui.unitFilter||ui.unitFilter.ids.indexOf(c.id)>=0);});
-      if(!rows.length) return;
-      shown+=rows.length;
-      html+='<div class="group-title">'+s.label+"</div>";
-      var lastGroup="";
-      rows.forEach(function(c){
-        if(c.group!==lastGroup){ lastGroup=c.group; html+='<div class="small muted" style="margin:10px 0 2px"><b>'+esc(c.group)+"</b></div>"; }
-        html+=chapterRow(c,false);
-      });
-    });
-    if(!shown) html+='<div class="empty">No chapter matches that search.</div>';
-  }
-  html+="</section>";
-  return html;
+  return simpleChecklistHtml();
 }
 
 /* ---------- Revision ---------- */
@@ -2902,8 +2762,6 @@ document.addEventListener("click",function(ev){
       });
     }
   }
-  else if(act==="ch-view"){ ui.chView=arg; if(arg!=="next") ui.unitFilter=null; render(); }
-  else if(act==="ch-mode"){ ui.chMode=arg; render(); }
   else if(act==="simple-subject"){ ui.simpleSubject=arg; render(); }
   else if(act==="simple-filter"){ ui.simpleFilter=arg; render(); }
   else if(act==="simple-collapse"){ ui.simpleCollapsed[arg]=!ui.simpleCollapsed[arg]; render(); }
@@ -2923,32 +2781,15 @@ document.addEventListener("click",function(ev){
   }
   else if(act==="syllabus-subject"){ ui.syllabusSubject=arg; ui.unitExpanded=null; render(); }
   else if(act==="unit-expand"){ ui.unitExpanded=(ui.unitExpanded===arg?null:arg); render(); }
-  else if(act==="unit-clear"){ ui.unitFilter=null; ui.chView="next"; render(); }
+  else if(act==="unit-clear"){ ui.unitFilter=null; render(); }
   else if(act==="unit-open"){
     SYLLABUS.forEach(function(s){ s.units.forEach(function(u){
       if(s.id+"-"+u[0]===arg){
         ui.unitFilter={label:s.label+" · Unit "+u[0]+": "+u[1],ids:u[2].slice()};
-        ui.search="";
+        ui.simpleSearch=""; ui.simpleSubject="all"; ui.simpleFilter="all";
       }
     }); });
-    ui.tab="chapters"; ui.chMode="detailed"; window.scrollTo(0,0); render();
-  }
-  else if(act==="ch-expand"){ ui.expanded=(ui.expanded===arg?null:arg); render(); }
-  else if(act==="ch-status"){
-    var g0=goalsOf(arg), p0=peek(arg);
-    var started0=!!(p0&&p0.status==="in_progress");
-    var tickingChapter=!g0.chapter&&started0;
-    var label=g0.chapter?"Chapter done unticked — "+goalCount(arg)-1+"/3 goals."
-      :started0?"Chapter done ✓ Revision date set."
-      :"Started — you've got this.";
-    if(g0.chapter) label="Chapter done unticked — now "+(goalCount(arg)-1)+"/3 goals.";
-    withUndo(label,function(){
-      var p=prog(arg);
-      if(g0.chapter){ setGoal(arg,"chapter",false); }
-      else if(started0){ setGoal(arg,"chapter",true); }
-      else { p.started=true; syncGoals(arg); markActive(); }
-    });
-    if(tickingChapter){ ui.pyqPrompt=arg; document.getElementById("toast").innerHTML=""; renderOverlay(); }
+    ui.tab="chapters"; window.scrollTo(0,0); render();
   }
   else if(act==="pyq-soon"){
     toast("Verified PYQs for this chapter are being added — genuine tagged NEET questions only.");
@@ -2986,8 +2827,6 @@ document.addEventListener("click",function(ev){
   else if(act==="pyq-submit-yes"){ pyqSubmit(); }
   else if(act==="pyq-exit"||act==="pyq-close"){ pyqClose(); }
   else if(act==="pyq-add-error"){ pyqAddError(num(arg)); }
-  else if(act==="ch-mastery"){ prog(arg).mastery=(prog(arg).mastery===val?"":val); save(); render(); }
-  else if(act==="ch-toggle"){ if(val==="ncert"){ setGoal(arg,"ncert",!goalsOf(arg).ncert); } else { var pp=prog(arg); pp[val]=!pp[val]; } save(); render(); }
   else if(act==="revise-done"){
     withUndo("Revised ✓ Next date set.",function(){ markRevised(arg); });
   }
@@ -3201,11 +3040,11 @@ document.addEventListener("click",function(ev){
 document.addEventListener("input",function(ev){
   var el=ev.target.closest("[data-input]"); if(!el) return;
   var kind=el.getAttribute("data-input"), arg=el.getAttribute("data-arg");
-  if(kind==="search"||kind==="simple-search"){
-    if(kind==="search") ui.search=el.value; else ui.simpleSearch=el.value;
+  if(kind==="simple-search"){
+    ui.simpleSearch=el.value;
     var pos=el.selectionStart;
     render();
-    var again=document.getElementById(kind==="search"?"ch-search":"simple-search");
+    var again=document.getElementById("simple-search");
     if(again){ again.focus(); try{again.setSelectionRange(pos,pos);}catch(e){} }
   }
   else if(kind==="voice-text"){ ui.voiceText=el.value; }
@@ -3225,13 +3064,7 @@ document.addEventListener("input",function(ev){
 document.addEventListener("change",function(ev){
   var el=ev.target.closest("[data-change]"); if(!el) return;
   var kind=el.getAttribute("data-change"), arg=el.getAttribute("data-arg");
-  if(kind==="pyqA"||kind==="pyqC"){
-    var p=prog(arg); p[kind]=Math.max(0,num(el.value));
-    if(p.pyqC>p.pyqA) p.pyqC=p.pyqA;
-    save(); render();
-  }
-  else if(kind==="ch-note"){ prog(arg).note=el.value.trim(); save(); render(); toast("Note saved."); }
-  else if(kind==="draft"&&ui.draft){ ui.draft[arg]=el.value; }
+  if(kind==="draft"&&ui.draft){ ui.draft[arg]=el.value; }
   else if(kind==="fix-chapter"&&ui.draft){ ui.draft.fixRows[num(arg)].chapterId=el.value; }
   else if(kind==="fix-marks"&&ui.draft){ ui.draft.fixRows[num(arg)].marks=el.value; }
   else if(kind==="fix-type"&&ui.draft){ ui.draft.fixRows[num(arg)].type=el.value; }
