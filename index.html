@@ -9,10 +9,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Neet 2027 Tracker">
-<link rel="manifest" href="manifest.webmanifest?v=ring1">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192-ring.png">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512-ring.png">
+<meta name="apple-mobile-web-app-title" content="N Track">
+<link rel="manifest" href="manifest.webmanifest?v=ntrack1">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192-gold.png">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512-gold.png">
 <title>Neet 2027 Tracker</title>
 <style>
 :root{color-scheme:light;--bg:#f6f1e6;--surface:#fffdf7;--surface2:#f0e8d7;--text:#131e33;--dim:#5c6879;--border:#e4dac4;--accent:#0e7569;--on-accent:#fff;--accent-soft:#e3efeb;--gold:#b98a1f;--gold-bright:#f5c542;--warn:#8a6414;--warn-soft:#f7ecd2;--soft-danger:#9c5a3c;--phy:#44648f;--chem:#96692f;--bot:#527a51;--zoo:#8a5572;--radius:20px;--shadow:0 1px 2px rgba(19,30,51,.05),0 16px 36px -20px rgba(19,30,51,.22);--serif:"Iowan Old Style",Palatino,Georgia,"Times New Roman",serif}
@@ -445,7 +445,7 @@ var CONFIG = {
     "Every chapter now has 3 goal circles — Chapter done, NCERT read, Quick PYQ. Tick any one or two; all 3 ticked means the chapter is fully done (partial shows 1/3 or 2/3)",
     "English only now (language switch removed), and subject cards are about 40% smaller so you can see the chapters below",
     "Renamed Neet 2027 Tracker, with a new dark-navy front end: flat cards, green done, amber left, sky-blue active tabs — same tracker, same progress inside",
-    "Home-screen name now updates automatically about once a day on Android Chrome — 128 days, 127 days… — with a bold gold ring NEET Tracker icon, no number inside (can lag a day; old installs may need remove + add once)",
+    "Home-screen name is now simply N Track, with a premium black-and-gold calendar, tick and clock icon — the days countdown stays inside the app (old installs may need remove + add once)",
     "9 quick PYQs after chapters (80 of 83 chapters ready): tick complete, then a 9-minute CBT test with real NEET PYQs, tagged by year",
     "Live countdown at the top beside the title: days, hours, minutes, seconds tiny",
     "Today's targets: 4 slots on the front page — start with a small target",
@@ -1003,16 +1003,14 @@ function fixThree(){
 }
 
 /* ---------- home-screen icon + midnight rollover ----------
-   Primary: the real hosted manifest.webmanifest?v=ring1 (same folder),
-   whose name/short_name and icon-192-ring.png / icon-512-ring.png are plain
-   ring icons; only the name is regenerated daily on the server. Chrome on Android re-checks
-   an installed app's manifest about once a day on launch and
-   updates the home-screen name (applies after the app is
-   closed; Chrome may ask the student to review a name change;
-   it can lag a day). Only if that file cannot be fetched (e.g.
-   single-file sandbox preview) do we fall back to the generated
-   blob manifest + canvas icon below. The tracker itself always
-   updates at midnight. */
+   Primary: the real hosted manifest.webmanifest?v=ntrack1 (same folder):
+   name and short_name are exactly "N Track" (no days in the
+   home-screen label) and icon-192-gold.png / icon-512-gold.png are
+   the premium black-and-gold icons. Only if that file cannot be
+   fetched (e.g. single-file sandbox preview) do we fall back to
+   the generated blob manifest + canvas icon below, with the same
+   "N Track" name. The in-app title stays Neet 2027 Tracker and
+   the countdown inside the app keeps counting to the exam. */
 var hsCache={key:"",icon512:"",icon192:"",manifestUrl:""};
 var hsManifestMode="checking"; /* checking | hosted | fallback */
 var hsManifestChecking=false;
@@ -1021,67 +1019,68 @@ var deferredInstallPrompt=null;
 function isStandalone(){
   try{ return window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true; }catch(e){ return false; }
 }
-function daysLabel(days){
-  if(days===null) return "Neet 2027 Tracker";
-  if(days>1) return days+" days to NEET";
-  if(days===1) return "1 day to NEET";
-  if(days===0) return "NEET today";
-  return "Neet 2027 Tracker";
-}
 function rr(ctx,x,y,w,h,r){
   ctx.beginPath();
   ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
   ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
 }
-/* Home-screen icon: premium bold gold ring on deep black-navy,
-   small diamond accent on the ring, serif "NEET" in the centre
-   with letterspaced "TRACKER" below. No days number. The hosted
-   repo's static ring icons (icon-192-ring.png / icon-512-ring.png)
-   mirror this design; only the app name carries the days count. */
-function drawSpacedText(ctx,text,cx,y,spacing){
-  var widths=[],total=0,i,w;
-  for(i=0;i<text.length;i++){ w=ctx.measureText(text[i]).width; widths.push(w); total+=w; }
-  total+=spacing*(text.length-1);
-  var x=cx-total/2, prevAlign=ctx.textAlign;
-  ctx.textAlign="left";
-  for(i=0;i<text.length;i++){ ctx.fillText(text[i],x,y); x+=widths[i]+spacing; }
-  ctx.textAlign=prevAlign;
-  return total;
-}
-function drawRingIcon(size){
+/* Home-screen icon: premium black-and-gold design like Anne's
+   reference — gold calendar outline, big gold tick, rising bars
+   and a clock on black. No text, no days number. The hosted
+   repo's static gold icons (icon-192-gold.png / icon-512-gold.png)
+   are the exact reference artwork; this canvas version is only
+   the single-file fallback. The home-screen name is N Track. */
+function drawGoldIcon(size){
   var c=document.createElement("canvas"); c.width=size; c.height=size;
   var ctx=c.getContext("2d"); if(!ctx) return "";
   var u=size/512;
-  var bg=ctx.createLinearGradient(0,0,size,size);
-  bg.addColorStop(0,"#13233D"); bg.addColorStop(.55,"#081120"); bg.addColorStop(1,"#03060C");
+  var bg=ctx.createRadialGradient(256*u,220*u,60*u,256*u,256*u,380*u);
+  bg.addColorStop(0,"#1C1C1E"); bg.addColorStop(.6,"#0A0A0B"); bg.addColorStop(1,"#000000");
   ctx.fillStyle=bg; ctx.fillRect(0,0,size,size);
-  var glow=ctx.createRadialGradient(256*u,256*u,40*u,256*u,256*u,300*u);
-  glow.addColorStop(0,"rgba(227,179,65,.14)"); glow.addColorStop(1,"rgba(227,179,65,0)");
-  ctx.fillStyle=glow; ctx.fillRect(0,0,size,size);
-  var grad=ctx.createLinearGradient(0,0,size,size);
-  grad.addColorStop(0,"#F9DE8A"); grad.addColorStop(.5,"#E9BE4F"); grad.addColorStop(1,"#B8862B");
-  ctx.beginPath(); ctx.arc(256*u,256*u,188*u,0,Math.PI*2);
-  ctx.strokeStyle=grad; ctx.lineWidth=30*u;
-  ctx.shadowColor="rgba(233,190,79,.55)"; ctx.shadowBlur=22*u;
-  ctx.stroke();
-  ctx.shadowColor="transparent"; ctx.shadowBlur=0;
-  /* small gold diamond sitting on the ring at top */
-  ctx.beginPath(); ctx.arc(256*u,68*u,17*u,0,Math.PI*2);
-  ctx.fillStyle="#0A1626"; ctx.fill();
-  ctx.save(); ctx.translate(256*u,68*u); ctx.rotate(Math.PI/4);
-  ctx.fillStyle="#F2D47E"; ctx.fillRect(-8*u,-8*u,16*u,16*u); ctx.restore();
-  ctx.textAlign="center"; ctx.textBaseline="middle";
-  ctx.fillStyle="#F8F2DF";
-  ctx.font="600 "+Math.round(104*u)+"px Georgia,'Times New Roman',serif";
-  drawSpacedText(ctx,"NEET",256*u,236*u,8*u);
-  ctx.fillStyle="#E9BE4F";
-  ctx.font="700 "+Math.round(30*u)+"px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
-  var tw=drawSpacedText(ctx,"TRACKER",256*u,322*u,12*u);
-  ctx.strokeStyle="rgba(233,190,79,.55)"; ctx.lineWidth=2*u;
+  var gold=ctx.createLinearGradient(0,0,size,size);
+  gold.addColorStop(0,"#F7D774"); gold.addColorStop(.45,"#E8A81C"); gold.addColorStop(1,"#B97A0A");
+  /* thin gold frame, like the reference's rounded border */
+  rr(ctx,16*u,16*u,480*u,480*u,92*u);
+  ctx.strokeStyle=gold; ctx.lineWidth=5*u; ctx.stroke();
+  /* sweeping gold ribbons in opposite corners */
+  ctx.strokeStyle="rgba(232,168,28,.85)"; ctx.lineCap="round";
+  ctx.lineWidth=26*u; ctx.beginPath();
+  ctx.moveTo(28*u,190*u); ctx.quadraticCurveTo(90*u,60*u,250*u,24*u); ctx.stroke();
   ctx.beginPath();
-  ctx.moveTo(256*u-tw/2-52*u,322*u); ctx.lineTo(256*u-tw/2-18*u,322*u);
-  ctx.moveTo(256*u+tw/2+18*u,322*u); ctx.lineTo(256*u+tw/2+52*u,322*u);
-  ctx.stroke();
+  ctx.moveTo(484*u,322*u); ctx.quadraticCurveTo(422*u,452*u,262*u,488*u); ctx.stroke();
+  /* calendar outline */
+  ctx.shadowColor="rgba(232,168,28,.45)"; ctx.shadowBlur=16*u;
+  rr(ctx,122*u,138*u,268*u,252*u,30*u);
+  ctx.strokeStyle=gold; ctx.lineWidth=13*u; ctx.stroke();
+  ctx.shadowBlur=0;
+  /* calendar hanging tabs */
+  ctx.fillStyle=gold;
+  [176,312].forEach(function(x){ rr(ctx,x*u,104*u,26*u,66*u,13*u); ctx.fill(); });
+  /* calendar day squares */
+  ctx.fillStyle="#2A2A2C";
+  [160,226,292].forEach(function(x){
+    [196,262].forEach(function(y){ rr(ctx,x*u,y*u,52*u,44*u,9*u); ctx.fill(); });
+  });
+  /* rising bars, bottom left */
+  ctx.fillStyle=gold;
+  [[74,392,40],[122,362,70],[170,326,106],[218,284,148]].forEach(function(b){
+    rr(ctx,b[0]*u,b[1]*u,34*u,b[2]*u,6*u); ctx.fill();
+  });
+  /* big gold tick across the calendar */
+  ctx.beginPath();
+  ctx.moveTo(196*u,292*u); ctx.lineTo(262*u,356*u); ctx.lineTo(392*u,208*u);
+  ctx.strokeStyle=gold; ctx.lineWidth=44*u; ctx.lineJoin="round"; ctx.lineCap="round";
+  ctx.shadowColor="rgba(232,168,28,.6)"; ctx.shadowBlur=20*u;
+  ctx.stroke(); ctx.shadowBlur=0;
+  /* clock, bottom right */
+  ctx.beginPath(); ctx.arc(384*u,384*u,80*u,0,Math.PI*2);
+  ctx.fillStyle="#0A0A0B"; ctx.fill();
+  ctx.strokeStyle=gold; ctx.lineWidth=12*u; ctx.stroke();
+  ctx.lineWidth=9*u;
+  ctx.beginPath(); ctx.moveTo(384*u,384*u); ctx.lineTo(384*u,330*u); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(384*u,384*u); ctx.lineTo(424*u,408*u); ctx.stroke();
+  ctx.beginPath(); ctx.arc(384*u,384*u,10*u,0,Math.PI*2);
+  ctx.fillStyle=gold; ctx.fill();
   try{ return c.toDataURL("image/png"); }catch(e){ return ""; }
 }
 function setLink(rel,href,sizes){
@@ -1093,20 +1092,20 @@ function setLink(rel,href,sizes){
 }
 function setHostedManifestLink(){
   var el=document.querySelector('link[rel="manifest"]');
-  if(el&&el.getAttribute("href")!=="manifest.webmanifest?v=ring1") el.setAttribute("href","manifest.webmanifest?v=ring1");
+  if(el&&el.getAttribute("href")!=="manifest.webmanifest?v=ntrack1") el.setAttribute("href","manifest.webmanifest?v=ntrack1");
   if(hsCache.manifestUrl){ try{ URL.revokeObjectURL(hsCache.manifestUrl); }catch(e){} hsCache.manifestUrl=""; }
 }
 function applyFallbackManifest(days){
   try{
-    if(!hsCache.icon512){ hsCache.icon512=drawRingIcon(512); hsCache.icon192=drawRingIcon(192); }
+    if(!hsCache.icon512){ hsCache.icon512=drawGoldIcon(512); hsCache.icon192=drawGoldIcon(192); }
     var base="./";
     var scope="./";
     var manifest={
-      name:daysLabel(days)+" — Neet 2027 Tracker",
-      short_name:(days!==null&&days>0)?days+"d to NEET":daysLabel(days),
+      name:"N Track",
+      short_name:"N Track",
       description:"A calm NEET study tracker: chapters, spaced revision, test scores, error notebook and daily plan.",
       id:scope, start_url:base, scope:scope,
-      display:"standalone", background_color:"#081120", theme_color:"#0B1220",
+      display:"standalone", background_color:"#000000", theme_color:"#0B1220",
       icons:[
         {src:hsCache.icon512,sizes:"512x512",type:"image/png",purpose:"any"},
         {src:hsCache.icon192,sizes:"192x192",type:"image/png",purpose:"any"},
@@ -1125,7 +1124,7 @@ function checkHostedManifest(){
     hsManifestMode="fallback"; applyFallbackManifest(daysLeft()); return;
   }
   hsManifestChecking=true;
-  fetch("manifest.webmanifest?v=ring1",{cache:"no-store"}).then(function(res){
+  fetch("manifest.webmanifest?v=ntrack1",{cache:"no-store"}).then(function(res){
     if(!res.ok) throw new Error("manifest missing");
     return res.text();
   }).then(function(text){
@@ -1144,9 +1143,9 @@ checkHostedManifest();
 function updateHomeScreen(force){
   var days=daysLeft();
   var key=String(days)+"|"+state.settings.examDate;
-  document.title=daysLabel(days)+" — Neet 2027 Tracker";
+  document.title="Neet 2027 Tracker";
   var appleTitle=document.querySelector('meta[name="apple-mobile-web-app-title"]');
-  if(appleTitle) appleTitle.setAttribute("content",(days!==null&&days>0)?days+"d to NEET":daysLabel(days));
+  if(appleTitle) appleTitle.setAttribute("content","N Track");
   try{
     if(typeof navigator.setAppBadge==="function"){
       var p=(days!==null&&days>0)?navigator.setAppBadge(days)
@@ -1156,14 +1155,14 @@ function updateHomeScreen(force){
   }catch(e){}
   if(!force&&hsCache.key===key&&hsCache.icon512) return;
   hsCache.key=key;
-  hsCache.icon512=drawRingIcon(512);
-  hsCache.icon192=drawRingIcon(192);
+  hsCache.icon512=drawGoldIcon(512);
+  hsCache.icon192=drawGoldIcon(192);
   if(hsCache.icon192) setLink("icon",hsCache.icon192,"192x192");
   if(hsCache.icon512) setLink("apple-touch-icon",hsCache.icon512,"512x512");
   if(hsManifestMode==="fallback") applyFallbackManifest(days);
   else if(hsManifestMode==="checking") checkHostedManifest();
-  /* hosted: leave the real manifest.webmanifest?v=ring1 link untouched so
-     Chrome's daily check can update the home-screen name. */
+  /* hosted: leave the real manifest.webmanifest?v=ntrack1 link untouched;
+     its name/short_name are already exactly "N Track". */
 }
 function runDayChecks(){
   var tt=todayStr(), carried=0;
@@ -1297,11 +1296,10 @@ function render(){
   ensureCountdown();
 }
 function installGuideHtml(){
-  var days=daysLeft();
   return '<div class="overlay"><div class="sheet" role="dialog" aria-label="Add to home screen">'
-    +'<div class="install-row"><img class="install-icon" src="'+hsCache.icon192+'" alt="NEET Tracker gold ring home-screen icon">'
-    +'<div class="grow"><h2 style="margin:0">'+esc(daysLabel(days))+'</h2>'
-    +'<p class="muted small" style="margin:4px 0 0">The name updates automatically about once a day when you open the app (Android Chrome checks daily; it can lag a day). The icon stays the same gold ring.</p></div></div>'
+    +'<div class="install-row"><img class="install-icon" src="'+hsCache.icon192+'" alt="NEET Tracker premium black and gold calendar, tick and clock home-screen icon">'
+    +'<div class="grow"><h2 style="margin:0">N Track</h2>'
+    +'<p class="muted small" style="margin:4px 0 0">On your home screen it will simply say <b>N Track</b>, under the premium black-and-gold icon. The days countdown stays inside the app, at the top.</p></div></div>'
     +(deferredInstallPrompt?'<div style="height:14px"></div><button class="btn" data-act="install-now">Add to Home Screen</button>':"")
     +"<h3>Android (Chrome)</h3><ol class=\"steps\">"
     +"<li>Tap the <b>⋮ menu</b> at the top right of Chrome.</li>"
@@ -1311,7 +1309,7 @@ function installGuideHtml(){
     +"<li>Tap the <b>Share</b> button at the bottom.</li>"
     +"<li>Scroll down and tap <b>Add to Home Screen</b>.</li>"
     +"<li>Tap <b>Add</b>.</li></ol>"
-    +'<p class="note" style="margin-top:14px"><b>Auto-update:</b> on Android, Chrome checks the name and icon about once a day when you open the tracker, so the days-left label keeps counting down by itself. The new name applies after you close the app, and Chrome may ask you to review/accept the name change — so it can lag a day. It counts to the expected exam date, 2 May 2027. Already added the old version? Remove it and add once more to join auto-update. On iPhone the label stays as added; opening the tracker always shows the exact days.</p>'
+    +'<p class="note" style="margin-top:14px">Already added it with the old name? Remove that icon and add it once more to see <b>N Track</b>. On Android, Chrome may also update the name by itself after you open the app and close it — that can lag a day. Inside, the tracker still counts down to the expected exam date, 2 May 2027.</p>'
     +'<button class="btn secondary" data-act="install-close">Done</button>'
     +"</div></div>";
 }
@@ -1563,11 +1561,10 @@ function backupDue(){
 }
 function installCardHtml(){
   if(isStandalone()||state.settings.installDismissed||!state.onboarded||state.settings.visits<3) return "";
-  var days=daysLeft();
   return '<section class="card"><div class="install-row">'
-    +'<img class="install-icon" src="'+hsCache.icon192+'" alt="NEET Tracker gold ring home-screen icon">'
+    +'<img class="install-icon" src="'+hsCache.icon192+'" alt="NEET Tracker premium black and gold calendar, tick and clock home-screen icon">'
     +'<div class="grow"><h2 style="margin:0">Add to Home Screen</h2>'
-    +'<p class="muted small" style="margin:4px 0 0">The name updates automatically about once a day when you open the app (Android Chrome checks daily; it can lag a day). The icon stays the same gold ring.</p></div></div>'
+    +'<p class="muted small" style="margin:4px 0 0">On your home screen it will simply say <b>N Track</b>, under the premium black-and-gold icon. The days countdown stays inside the app.</p></div></div>'
     +'<div class="install-actions"><button class="btn" data-act="install-open">Add to Home Screen</button>'
     +'<button class="btn secondary" data-act="install-dismiss">Not now</button></div></section>';
 }
@@ -2102,7 +2099,7 @@ function viewMore(){
     +[["auto","Phone setting"],["light","Light"],["dark","Dark"]].map(function(x){
         return '<button class="chip'+(state.settings.theme===x[0]?" on":"")+'" data-act="theme" data-arg="'+x[0]+'">'+x[1]+"</button>";}).join("")
     +'</div><button class="btn secondary" data-act="install-open">Add to Home Screen — how</button>'
-    +'<p class="small muted">The name updates automatically about once a day when you open the app (Android Chrome checks daily; it can lag a day). The icon stays the same gold ring.</p></section>';
+    +'<p class="small muted">The name updates automatically about once a day when you open the app (Android Chrome checks daily; it can lag a day). The icon stays the same premium black-and-gold design.</p></section>';
   html+='<section class="card"><h2>About</h2>'
     +'<p class="small muted" style="margin-top:0">Version '+esc(CONFIG.version)+' · Your progress is saved on this phone, in this browser. Save a backup every week.</p>'
     +"<h3>What's new in "+esc(CONFIG.version)+"</h3><ul class=\"steps\">"
@@ -2457,11 +2454,10 @@ function viewSettings(){
     +'<label class="lab">Last-days mode</label>'
     +'<button class="chip'+(s.lastDaysMode?" on":"")+'" data-act="last-days">'+(s.lastDaysMode?"On ✓":"Off")+"</button>"
     +"</section>";
-  var daysNow=daysLeft();
   html+='<section class="card"><h2>Home-screen icon</h2>'
-    +'<div class="install-row"><img class="install-icon" src="'+hsCache.icon192+'" alt="NEET Tracker gold ring home-screen icon">'
-    +'<div class="grow"><b>'+esc(daysLabel(daysNow))+'</b>'
-    +'<p class="muted small" style="margin:4px 0 0">The name updates automatically about once a day when you open the app (Android Chrome checks daily; it can lag a day). The icon stays the same gold ring.</p></div></div>'
+    +'<div class="install-row"><img class="install-icon" src="'+hsCache.icon192+'" alt="NEET Tracker premium black and gold calendar, tick and clock home-screen icon">'
+    +'<div class="grow"><b>N Track</b>'
+    +'<p class="muted small" style="margin:4px 0 0">On your home screen it simply says <b>N Track</b>, under the premium black-and-gold icon. The days countdown stays inside the app, at the top.</p></div></div>'
     +(deferredInstallPrompt?'<div style="height:12px"></div><button class="btn" data-act="install-now">Add to Home Screen</button>':"")
     +'<div style="height:10px"></div><button class="btn secondary" data-act="install-open">Show me how to add it</button>'
     +"</section>";
@@ -3200,7 +3196,7 @@ document.addEventListener("keydown",function(ev){
      the app itself makes no network calls and keeps data on-phone. */
   if("serviceWorker" in navigator){
     try{
-      navigator.serviceWorker.register("data:application/javascript;base64,LyogbmVldDIwMjd0cmFja2VyIG9mZmxpbmUgY2FjaGUgKGJlc3QtZWZmb3J0KS4KICAgVGhlIHN0YXRpYyBob3N0IHNlcnZlcyB0aGlzIHdvcmtlciBmcm9tIGFzc2V0cy87IGlmIHRoZSBob3N0IGFsbG93cwogICB0aGUgd2lkZXIgc2NvcGUsIHRoZSB0cmFja2VyIHBhZ2UgaXRzZWxmIGlzIGNhY2hlZCBmb3Igb2ZmbGluZSB1c2UuCiAgIFN0dWRlbnQgcHJvZ3Jlc3MgaXMgbmV2ZXIgaW4gdGhpcyBjYWNoZSDigJQgaXQgbGl2ZXMgaW4gbG9jYWxTdG9yYWdlLiAqLwp2YXIgQ0FDSEUgPSAibmVldC10cmFja2VyLXYxLTciOwp2YXIgVVJMUyA9IFsiLi4vIiwgIi4uL2luZGV4Lmh0bWwiLCAiYXBwbGUtdG91Y2gtaWNvbi5wbmciXTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IHJldHVybiBjYWNoZS5hZGRBbGwoVVJMUyk7IH0pCiAgICAgIC50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICAgICAgLmNhdGNoKGZ1bmN0aW9uICgpIHt9KQogICk7Cn0pOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLmZpbHRlcihmdW5jdGlvbiAoaykgeyByZXR1cm4gayAhPT0gQ0FDSEU7IH0pCiAgICAgICAgLm1hcChmdW5jdGlvbiAoaykgeyByZXR1cm4gY2FjaGVzLmRlbGV0ZShrKTsgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkuY2F0Y2goZnVuY3Rpb24gKCkge30pCiAgKTsKfSk7CnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQucmVxdWVzdC5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgLyogTmV2ZXIgY2FjaGUgdGhlIG1hbmlmZXN0IG9yIGhvbWUtc2NyZWVuIGljb25zOiB0aGV5IGNoYW5nZQogICAgIGRhaWx5IG9uIHRoZSBzZXJ2ZXIgYW5kIENocm9tZSBtdXN0IGFsd2F5cyBzZWUgdGhlIGZyZXNoCiAgICAgbmFtZSBmb3IgaXRzIG9uY2UtYS1kYXkgaG9tZS1zY3JlZW4gdXBkYXRlIGNoZWNrLiAqLwogIGlmICgvXC8obWFuaWZlc3RcLndlYm1hbmlmZXN0fGljb24tKDE5Mnw1MTIpKC0ocHJlbWl1bXxyaW5nKSk/XC5wbmcpKFw/fCQpLy50ZXN0KG5ldyBVUkwoZXZlbnQucmVxdWVzdC51cmwpLnBhdGhuYW1lKSkgcmV0dXJuOwogIGV2ZW50LnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKGV2ZW50LnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKGNhY2hlZCkgewogICAgICB2YXIgbmV0d29yayA9IGZldGNoKGV2ZW50LnJlcXVlc3QpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rKSB7CiAgICAgICAgICB2YXIgY29weSA9IHJlcy5jbG9uZSgpOwogICAgICAgICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IGNhY2hlLnB1dChldmVudC5yZXF1ZXN0LCBjb3B5KTsgfSkuY2F0Y2goZnVuY3Rpb24gKCkge30pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBjYWNoZWQ7IH0pOwogICAgICByZXR1cm4gY2FjaGVkIHx8IG5ldHdvcms7CiAgICB9KQogICk7Cn0pOwo=",{scope:"./"}).catch(function(){});
+      navigator.serviceWorker.register("data:application/javascript;base64,LyogbmVldDIwMjd0cmFja2VyIG9mZmxpbmUgY2FjaGUgKGJlc3QtZWZmb3J0KS4KICAgVGhlIHN0YXRpYyBob3N0IHNlcnZlcyB0aGlzIHdvcmtlciBmcm9tIGFzc2V0cy87IGlmIHRoZSBob3N0IGFsbG93cwogICB0aGUgd2lkZXIgc2NvcGUsIHRoZSB0cmFja2VyIHBhZ2UgaXRzZWxmIGlzIGNhY2hlZCBmb3Igb2ZmbGluZSB1c2UuCiAgIFN0dWRlbnQgcHJvZ3Jlc3MgaXMgbmV2ZXIgaW4gdGhpcyBjYWNoZSDigJQgaXQgbGl2ZXMgaW4gbG9jYWxTdG9yYWdlLiAqLwp2YXIgQ0FDSEUgPSAibmVldC10cmFja2VyLXYxLTciOwp2YXIgVVJMUyA9IFsiLi4vIiwgIi4uL2luZGV4Lmh0bWwiLCAiYXBwbGUtdG91Y2gtaWNvbi5wbmciXTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IHJldHVybiBjYWNoZS5hZGRBbGwoVVJMUyk7IH0pCiAgICAgIC50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICAgICAgLmNhdGNoKGZ1bmN0aW9uICgpIHt9KQogICk7Cn0pOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLmZpbHRlcihmdW5jdGlvbiAoaykgeyByZXR1cm4gayAhPT0gQ0FDSEU7IH0pCiAgICAgICAgLm1hcChmdW5jdGlvbiAoaykgeyByZXR1cm4gY2FjaGVzLmRlbGV0ZShrKTsgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkuY2F0Y2goZnVuY3Rpb24gKCkge30pCiAgKTsKfSk7CnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQucmVxdWVzdC5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgLyogTmV2ZXIgY2FjaGUgdGhlIG1hbmlmZXN0IG9yIGhvbWUtc2NyZWVuIGljb25zOiB0aGV5IGNoYW5nZQogICAgIGRhaWx5IG9uIHRoZSBzZXJ2ZXIgYW5kIENocm9tZSBtdXN0IGFsd2F5cyBzZWUgdGhlIGZyZXNoCiAgICAgbmFtZSBmb3IgaXRzIG9uY2UtYS1kYXkgaG9tZS1zY3JlZW4gdXBkYXRlIGNoZWNrLiAqLwogIGlmICgvXC8obWFuaWZlc3RcLndlYm1hbmlmZXN0fGljb24tKDE5Mnw1MTIpKC0ocHJlbWl1bXxyaW5nfGdvbGQpKT9cLnBuZykoXD98JCkvLnRlc3QobmV3IFVSTChldmVudC5yZXF1ZXN0LnVybCkucGF0aG5hbWUpKSByZXR1cm47CiAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICBjYWNoZXMubWF0Y2goZXZlbnQucmVxdWVzdCkudGhlbihmdW5jdGlvbiAoY2FjaGVkKSB7CiAgICAgIHZhciBuZXR3b3JrID0gZmV0Y2goZXZlbnQucmVxdWVzdCkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgaWYgKHJlcyAmJiByZXMub2spIHsKICAgICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgY2FjaGUucHV0KGV2ZW50LnJlcXVlc3QsIGNvcHkpOyB9KS5jYXRjaChmdW5jdGlvbiAoKSB7fSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGNhY2hlZDsgfSk7CiAgICAgIHJldHVybiBjYWNoZWQgfHwgbmV0d29yazsKICAgIH0pCiAgKTsKfSk7Cg==",{scope:"./"}).catch(function(){});
     }catch(e){}
   }
   render();

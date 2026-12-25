@@ -8,8 +8,8 @@ EXAM = datetime.date(2027, 5, 2)  # expected, not yet announced by NTA
 IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 today = datetime.datetime.now(IST).date()
 days = max(0, (EXAM - today).days)
-name = f"{days} days to NEET" if days != 1 else "1 day to NEET"
-short = f"{days}d to NEET"
+name = "N Track"
+short = "N Track"
 
 manifest = {
     "name": name,
@@ -22,9 +22,9 @@ manifest = {
     "background_color": "#0f172a",
     "theme_color": "#0f172a",
     "icons": [
-        {"src": "icon-192-ring.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-        {"src": "icon-512-ring.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-        {"src": "icon-512-ring.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+        {"src": "icon-192-gold.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+        {"src": "icon-512-gold.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+        {"src": "icon-512-gold.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
     ],
 }
 with open("manifest.webmanifest", "w") as f:
