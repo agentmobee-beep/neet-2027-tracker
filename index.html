@@ -447,7 +447,7 @@ var CONFIG = {
     "Renamed Neet 2027 Tracker, with a new dark-navy front end: flat cards, green done, amber left, sky-blue active tabs — same tracker, same progress inside",
     "Home-screen name and icon now update automatically about once a day on Android Chrome — 128 days, 127 days… (can lag a day; old installs may need remove + add once)",
     "9 quick PYQs after chapters (80 of 83 chapters ready): tick complete, then a 9-minute CBT test with real NEET PYQs, tagged by year",
-    "Live countdown on Today: days, hours and minutes big, seconds tiny",
+    "Live countdown at the top beside the title: days, hours, minutes, seconds tiny",
     "Today's targets: 4 slots on the front page — start with a small target",
     "Add test score button on Today, with your latest score and gap to target",
     "Calmer Today screen: one Start here card, short checklist",
@@ -615,6 +615,22 @@ function num(v){ var n=parseInt(v,10); return isNaN(n)?0:n; }
 function clamp(v,lo,hi){ return Math.max(lo,Math.min(hi,v)); }
 function fmtMinutes(m){ m=Math.max(0,Math.round(m)); if(m<60) return m+"m"; return Math.floor(m/60)+"h "+(m%60?String(m%60).padStart(2,"0")+"m":"00m"); }
 
+/* Tests are always newest first: latest test date on top, and for
+   tests on the same date, the one added last on top. Older saved
+   tests have no createdAt, but uid() starts with the base-36 time
+   it was created, so their real added order can be recovered. */
+function mockTime(m){
+  if(m&&typeof m.createdAt==="number"&&m.createdAt>0) return m.createdAt;
+  var t=m&&m.id?parseInt(String(m.id).slice(0,8),36):0;
+  return (t>946684800000&&t<4102444800000)?t:0;
+}
+function sortMocks(list){
+  return list.sort(function(a,b){
+    if(a.date!==b.date) return a.date<b.date?1:-1;
+    return mockTime(b)-mockTime(a)||(String(a.id)<String(b.id)?1:-1);
+  });
+}
+
 /* ---------- state + migration (key never changes) ---------- */
 function defaultState(){
   return { version:2, onboarded:false,
@@ -681,7 +697,9 @@ function migrate(raw){
   s.mocks.forEach(function(m){
     if(m.err_guess&&!m.err_guessed) m.err_guessed=m.err_guess;
     if(!Array.isArray(m.chapterLosses)) m.chapterLosses=[];
+    if(!(typeof m.createdAt==="number"&&m.createdAt>0)) m.createdAt=mockTime(m);
   });
+  sortMocks(s.mocks); /* latest test first, older tests below */
   s.version=2;
   return s;
 }
@@ -1678,7 +1696,7 @@ function viewToday(){
   var sugList=suggestions();
   var sug=sugList[ui.swapIdx%sugList.length];
 
-  var html=countdownHtml();
+  var html="";
   html+=comebackHtml();
   html+=targetsCardHtml(tasks,restToday);
 
@@ -2920,7 +2938,7 @@ document.addEventListener("click",function(ev){
     var d=ui.draft;
     var anyNumber=d.physics!==""||d.chemistry!==""||d.botany!==""||d.zoology!==""||d.total!=="";
     if(!anyNumber){ toast("Type at least the total score."); return; }
-    var mock={id:uid(),date:d.date||todayStr(),source:d.source||"",total:clamp(draftTotal(d),-180,720),
+    var mock={id:uid(),createdAt:Date.now(),date:d.date||todayStr(),source:d.source||"",total:clamp(draftTotal(d),-180,720),
       physics:clamp(num(d.physics),-45,180),chemistry:clamp(num(d.chemistry),-45,180),
       botany:clamp(num(d.botany),-45,180),zoology:clamp(num(d.zoology),-45,180),
       attempted:num(d.attempted),correct:num(d.correct),wrong:num(d.wrong),
@@ -2932,7 +2950,7 @@ document.addEventListener("click",function(ev){
       chapterLosses:d.fixRows.filter(function(r){return r.chapterId;})
         .map(function(r){return {chapterId:r.chapterId,marks:num(r.marks),type:r.type};})};
     state.mocks.unshift(mock);
-    state.mocks.sort(function(a,b){return a.date<b.date?1:-1;});
+    sortMocks(state.mocks); /* newest test on top, older below */
     markActive();
     ui.draft=null; ui.fixMockId=mock.id; ui.fixAddedFor="";
     if(ui.draftFromToday){ ui.draftFromToday=false; ui.tab="today"; }
