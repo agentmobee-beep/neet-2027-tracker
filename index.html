@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <meta name="description" content="A calm NEET study tracker: chapters, spaced revision, test scores, error notebook and daily plan. Your progress is saved on your own phone.">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#0B1220">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="neet2027tracker">
+<meta name="apple-mobile-web-app-title" content="Neet 2027 Tracker">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png">
-<title>neet2027tracker</title>
+<title>Neet 2027 Tracker</title>
 <style>
 :root{color-scheme:light;--bg:#f6f1e6;--surface:#fffdf7;--surface2:#f0e8d7;--text:#131e33;--dim:#5c6879;--border:#e4dac4;--accent:#0e7569;--on-accent:#fff;--accent-soft:#e3efeb;--gold:#b98a1f;--gold-bright:#f5c542;--warn:#8a6414;--warn-soft:#f7ecd2;--soft-danger:#9c5a3c;--phy:#44648f;--chem:#96692f;--bot:#527a51;--zoo:#8a5572;--radius:20px;--shadow:0 1px 2px rgba(19,30,51,.05),0 16px 36px -20px rgba(19,30,51,.22);--serif:"Iowan Old Style",Palatino,Georgia,"Times New Roman",serif}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0b1220;--surface:#141f36;--surface2:#1c2a47;--text:#f4eedd;--dim:#a9b5c9;--border:#28395c;--accent:#3ec9ae;--on-accent:#052e27;--accent-soft:#153830;--gold:#e8c56a;--gold-bright:#f5c542;--warn:#e8c56a;--warn-soft:#332b16;--soft-danger:#e0a37e;--phy:#8fb0d9;--chem:#d9b078;--bot:#93c493;--zoo:#c99bb4;--shadow:0 1px 2px rgba(0,0,0,.3),0 16px 36px -20px rgba(0,0,0,.65)}}
@@ -232,13 +232,145 @@ nav.tabs button.on{color:var(--accent);box-shadow:inset 0 2px 0 var(--gold-brigh
 .pyq-tag{background:var(--accent-soft);color:var(--accent)}
 @media(max-width:480px){.cd-days{font-size:54px}.cd-num{font-size:30px}.wrap{padding:16px 14px 28px}.card{padding:18px}}
 
+/* ---------- SI tracker front end ----------
+   Dark navy only: flat cards, hairline borders, serif display,
+   semantic colour only — green done, amber left, sky active. */
+:root,:root[data-theme="dark"]{color-scheme:dark;--bg:#0B1220;--surface:#111C31;--surface2:#16233C;--text:#F2F5FA;--dim:#93A1B8;--border:#22304D;--accent:#2FBF71;--on-accent:#05281A;--accent-soft:#0E2A22;--gold:#F5A623;--gold-bright:#F5A623;--warn:#F5A623;--warn-soft:#2A2110;--soft-danger:#F5A623;--phy:#2FBF71;--chem:#2FBF71;--bot:#2FBF71;--zoo:#2FBF71;--sky:#8EC8F2;--on-sky:#0B1B2E;--radius:16px;--shadow:none;--serif:Georgia,"Iowan Old Style",Palatino,"Times New Roman",serif}
+:root[data-theme="light"]{color-scheme:dark;--bg:#101B30;--surface:#16233C;--surface2:#1C2C4A;--text:#F2F5FA;--dim:#A7B4C9;--border:#2A3C5E;--accent-soft:#123527;--warn-soft:#332812}
+@media(prefers-color-scheme:light){:root:not([data-theme]){color-scheme:dark}}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:720px;padding:18px 16px 30px}
+.hello b{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--text)}
+.hello{color:var(--dim)}
+h2{font-family:var(--serif);font-size:21px;font-weight:600;color:var(--text)}
+h3{color:var(--text)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:none;padding:18px;margin-bottom:14px}
+.card.main-card{padding:20px 18px}
+.card.hero{background:var(--surface);border:1px solid var(--border);color:var(--text);box-shadow:none}
+.card.hero h2{color:var(--text)}
+.card.hero .muted{color:var(--dim)}
+.card.hero .btn.secondary{background:transparent;color:var(--text);border-color:var(--border)}
+.card.hero .link-btn{color:var(--sky)}
+.countdown-card{padding:22px 18px}
+.cd-label{color:var(--dim);letter-spacing:.12em}
+.cd-label .muted{color:var(--dim)}
+.cd-num{font-family:var(--serif);color:var(--text);font-weight:500}
+.cd-days{color:var(--accent)}
+.cd-word{color:var(--dim)}
+.cd-sec{color:var(--warn)}
+.start-title,.score-big,.timer-big,.simple-count{font-family:var(--serif);color:var(--text)}
+.bar{height:7px;background:var(--border)}
+.bar>i{background:var(--accent)}
+.btn{background:var(--accent);color:var(--on-accent);border-radius:14px;box-shadow:none;font-weight:800}
+.btn.secondary{background:transparent;color:var(--text);border:1px solid var(--border);box-shadow:none}
+.link-btn{color:var(--sky)}
+.share-btn{background:var(--sky);color:var(--on-sky)}
+.lang-switch{background:var(--surface);border-color:var(--border)}
+.lang-switch button{color:var(--dim)}
+.lang-switch button.on{background:var(--sky);color:var(--on-sky)}
+.chip{background:var(--surface);border-color:var(--border);color:var(--text);border-radius:999px}
+.chip.on{background:var(--sky);color:var(--on-sky);border-color:var(--sky)}
+input[type=text],input[type=number],input[type=date],input[type=time],select,textarea{background:var(--bg);border-color:var(--border);color:var(--text);border-radius:12px}
+input[type=file]{background:var(--surface2);border-color:var(--border);color:var(--text)}
+label.lab{color:var(--dim)}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+::selection{background:#1D3A5F}
+.pill{background:var(--accent-soft);color:var(--accent)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.note{background:var(--warn-soft);color:#F7D9A0;border:1px solid #4A3A14}
+.tag{background:var(--surface2);color:var(--dim)}
+.details,.unit-chapters{background:var(--bg);border:1px solid var(--border)}
+.group-title{color:var(--dim)}
+.tick{width:44px;height:44px;border:2px solid #3D5175;background:transparent;color:transparent}
+.tick.done{background:var(--accent);border-color:var(--accent);color:#fff}
+.plan-item.done-row,.target-slot.done-row{background:var(--accent-soft);border-radius:12px;padding-left:8px;padding-right:8px}
+.plan-item.done-row .grow b,.target-slot.done-row .grow b{color:#B9E8CF;text-decoration:line-through}
+.slot-num{background:var(--surface2);color:var(--sky)}
+.empty-slot .slot-num{background:var(--surface2);color:var(--dim)}
+.mode-toggle{background:var(--surface);border-color:var(--border);border-radius:999px;padding:4px}
+.mode-toggle button{border-radius:999px;color:var(--dim);min-height:48px}
+.mode-toggle button.on{background:var(--sky);color:var(--on-sky)}
+.segmented{display:flex;background:var(--bg);border:1px solid var(--border);border-radius:999px;padding:4px;margin-bottom:12px}
+.segmented button{flex:1;border:0;background:transparent;color:var(--dim);font-weight:700;border-radius:999px;padding:11px 6px;min-height:48px}
+.segmented button.on{background:var(--sky);color:var(--on-sky)}
+.si-stats{position:sticky;top:8px;z-index:15}
+.si-stat-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+.si-stat{display:flex;flex-direction:column;gap:2px}
+.si-stat-num{font-family:var(--serif);font-size:32px;line-height:1.05;color:var(--text)}
+.si-stat-of{font-size:18px;color:var(--dim)}
+.si-stat-num.amber{color:var(--warn)}
+.si-stat-num.green{color:var(--accent)}
+.si-stat-lab{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.si-controls .simple-subj{margin:12px 0 0}
+.si-subject{padding:16px 18px 8px}
+.si-subject-head{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;text-align:left;padding:2px 0 8px;min-height:48px}
+.si-subject-name{display:block;font-family:var(--serif);font-size:22px;font-weight:600;color:var(--text)}
+.si-subject-meta{display:block;font-size:13px;color:var(--dim);margin-top:2px}
+.si-chevron{color:var(--dim);font-size:20px;flex:0 0 auto}
+.si-subject-counts{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:700;margin:2px 0 8px}
+.si-subject-counts .green{color:var(--accent)}
+.si-subject-counts .amber{color:var(--warn)}
+.si-subject .bar{margin-bottom:8px}
+.simple-row{min-height:70px;gap:12px;padding:10px 8px;border-bottom:1px solid var(--border);border-radius:12px}
+.simple-row.is-done{background:#0E2A22}
+.simple-tick{width:38px;height:38px;min-height:38px;border-radius:50%;border:2px solid #3D5175;background:transparent;color:#fff;font-size:20px}
+.simple-tick.done{background:var(--accent);border-color:var(--accent)}
+.simple-name{font-weight:600;color:var(--text)}
+.si-num{color:var(--dim);font-weight:700}
+.simple-row.is-done .simple-name{color:#B9E8CF;text-decoration:line-through}
+.simple-row.is-done .si-num{color:#7FBF9C}
+.si-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 0 auto}
+.state-tag{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--warn)}
+.state-tag.done{color:var(--accent)}
+.ch-row{min-height:70px;padding:10px 8px;border-radius:12px}
+.ch-row.is-done{background:#0E2A22}
+.ch-row.is-done .ch-name{color:#B9E8CF;text-decoration:line-through}
+.status-btn{border-color:var(--sky);color:var(--sky);min-width:92px}
+.status-btn.doing{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.status-btn.done{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.pyq-btn{border-color:var(--border);background:var(--surface2);color:var(--sky)}
+.pyq-btn.done{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.pyq-btn.soon{background:transparent;color:var(--dim)}
+nav.tabs{background:#0D1626;border-top:1px solid var(--border);box-shadow:none}
+nav.tabs button{color:var(--dim)}
+nav.tabs button.on{color:var(--sky);box-shadow:inset 0 2px 0 var(--accent)}
+.menu-item{background:var(--surface);border-color:var(--border);border-radius:16px;box-shadow:none;color:var(--text)}
+.menu-item .ic{color:var(--sky)}
+.back{color:var(--sky)}
+.overlay{background:rgba(4,8,16,.72)}
+.sheet{background:var(--surface);color:var(--text);border-top:1px solid var(--border)}
+.toast,.snackbar{background:#1C2C4A;color:var(--text);border:1px solid var(--border);box-shadow:none}
+.dot{background:var(--surface2);border-color:var(--border);color:var(--dim)}
+.dot.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.dot.today-dot{outline-color:var(--warn)}
+.unit-num{background:var(--surface2);color:var(--sky)}
+.mic-btn{background:var(--accent);color:var(--on-accent)}
+.mic-btn.listening{background:var(--warn);color:#2A1D03}
+.pyq-timer{font-family:var(--serif);color:var(--text)}
+.pyq-timer.low{color:var(--warn)}
+.pyq-pal{background:var(--surface2);border-color:var(--border);color:var(--dim)}
+.pyq-pal.answered{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.pyq-pal.marked{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.pyq-pal.answered.marked{background:var(--warn);border-color:var(--warn);color:#2A1D03}
+.pyq-pal.current{outline-color:var(--sky)}
+.pyq-opt{background:var(--bg);border-color:var(--border);color:var(--text)}
+.pyq-opt .letter{background:var(--surface2);color:var(--dim)}
+.pyq-opt.selected{border-color:var(--sky);background:#12283F}
+.pyq-opt.selected .letter{background:var(--sky);color:var(--on-sky)}
+.pyq-opt.correct{border-color:var(--accent);background:var(--accent-soft)}
+.pyq-opt.correct .letter{background:var(--accent);color:var(--on-accent)}
+.pyq-opt.wrong{border-color:var(--warn);background:var(--warn-soft)}
+.pyq-tag{background:#12283F;color:var(--sky)}
+.pyq-review-q{border-top-color:var(--border)}
+@media(max-width:480px){.wrap{padding:14px 12px 26px}.card{padding:16px}.si-subject{padding:14px 12px 6px}.cd-days{font-size:52px}.si-stat-num{font-size:28px}.pyq-btn{min-width:66px}.status-btn{min-width:82px}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
   <div id="inapp"></div>
   <div class="top">
-    <div class="hello"><b id="hello-title">Hello, future doctor</b><span id="top-sub">One calm step at a time.</span></div>
+    <div class="hello"><b id="hello-title">Neet 2027 Tracker</b><span id="top-sub">Hello, future doctor · One calm step at a time.</span></div>
     <div class="top-actions" id="top-actions"></div>
   </div>
   <main id="app"></main>
@@ -249,19 +381,19 @@ nav.tabs button.on{color:var(--accent);box-shadow:inset 0 2px 0 var(--gold-brigh
 <script>
 "use strict";
 /* ============================================================
-   neet2027tracker — Version 1.2
+   Neet 2027 Tracker — Version 1.6
    Progress is saved on the student's own phone under ONE stable
    key. Future updates must keep this key and migrate the shape,
    never wipe it. No login, no server, no rank prediction.
    ============================================================ */
 var CONFIG = {
-  version: "1.5",
-  appName: "neet2027tracker",
+  version: "1.6",
+  appName: "Neet 2027 Tracker",
   expectedExamDate: "2027-05-02",
   banner: "",
   syllabusSource: "Source: NMC UGMEB NEET (UG) 2026 syllabus. Checked on 19 Dec 2026. The 2027 syllabus is not announced yet.",
   whatsNew: [
-    "New premium minimal look: deep navy, warm ivory, emerald and soft gold — calmer on the eyes, same tracker inside",
+    "Renamed Neet 2027 Tracker, with a new dark-navy front end: flat cards, green done, amber left, sky-blue active tabs — same tracker, same progress inside",
     "Home-screen name and icon now update automatically about once a day on Android Chrome — 128 days, 127 days… (can lag a day; old installs may need remove + add once)",
     "9 quick PYQs after chapters (80 of 83 chapters ready): tick complete, then a 9-minute CBT test with real NEET PYQs, tagged by year",
     "Live countdown on Today: days, hours and minutes big, seconds tiny",
@@ -279,10 +411,10 @@ var CONFIG = {
 var STORAGE_KEY = "neet-tracker-v1";
 var EXPECTED_EXAM_DATE = CONFIG.expectedExamDate;
 var SUBJECTS = [
-  {id:"physics",label:"Physics",color:"var(--phy)",max:180},
-  {id:"chemistry",label:"Chemistry",color:"var(--chem)",max:180},
-  {id:"botany",label:"Botany",color:"var(--bot)",max:180},
-  {id:"zoology",label:"Zoology",color:"var(--zoo)",max:180}
+  {id:"physics",label:"Physics",color:"var(--accent)",max:180},
+  {id:"chemistry",label:"Chemistry",color:"var(--accent)",max:180},
+  {id:"botany",label:"Botany",color:"var(--accent)",max:180},
+  {id:"zoology",label:"Zoology",color:"var(--accent)",max:180}
 ];
 var ERROR_TYPES = [
   {id:"silly",label:"Silly mistake",plain:"Knew it, slipped",fix:"Slow down; underline what is asked"},
@@ -303,13 +435,13 @@ var METHODS = [
   {id:"mixed",label:"Mixed test",hint:"Mix this chapter with 2–3 others and re-read your error notebook entries for it."}
 ];
 var STRINGS = {
-  en:{hello:"Hello, future doctor",sub:"One calm step at a time.",today:"Today",chapters:"Chapters",tests:"Tests",more:"More",
+  en:{hello:"Neet 2027 Tracker",sub:"Hello, future doctor · One calm step at a time.",today:"Today",chapters:"Chapters",tests:"Tests",more:"More",
       startHere:"Start here",start:"Start",swap:"Swap",about20:"about 20 min",checklist:"Today's checklist",
       doneToday:"Done for today ✓",rest:"Rest / light day",seeProgress:"See my progress",hideProgress:"Hide progress",
       waiting:"Waiting",showMore:"Show {n} more",showLess:"Show less",oneStep:"One step at a time.",
       simpleChecklist:"Simple checklist",detailed:"Detailed",allLabel:"All",remaining:"Remaining",doneLabel:"Done",
       tickHint:"Tick a chapter when it is complete — then try its 9 quick PYQs (9 minutes, real NEET questions). The PYQ column beside the tick shows your score."},
-  hi:{hello:"Namaste, future doctor",sub:"Ek-ek kadam, aaram se.",today:"Aaj",chapters:"Chapters",tests:"Tests",more:"More",
+  hi:{hello:"Neet 2027 Tracker",sub:"Namaste, future doctor · Ek-ek kadam, aaram se.",today:"Aaj",chapters:"Chapters",tests:"Tests",more:"More",
       startHere:"Yahan se shuru karo",start:"Shuru karo",swap:"Badlo",about20:"lagbhag 20 min",checklist:"Aaj ki checklist",
       doneToday:"Aaj ke liye bas ✓",rest:"Rest / halka din",seeProgress:"Meri progress dekho",hideProgress:"Progress chhupao",
       waiting:"Waiting",showMore:"{n} aur dikhao",showLess:"Kam dikhao",oneStep:"Ek-ek kadam.",
@@ -729,11 +861,11 @@ function isStandalone(){
   try{ return window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true; }catch(e){ return false; }
 }
 function daysLabel(days){
-  if(days===null) return "neet2027tracker";
+  if(days===null) return "Neet 2027 Tracker";
   if(days>1) return days+" days to NEET";
   if(days===1) return "1 day to NEET";
   if(days===0) return "NEET today";
-  return "neet2027tracker";
+  return "Neet 2027 Tracker";
 }
 function rr(ctx,x,y,w,h,r){
   ctx.beginPath();
@@ -793,11 +925,11 @@ function applyFallbackManifest(days){
     var base=window.location.href.split("#")[0];
     var scope=base.replace(/[^\/]*(\?.*)?$/,"");
     var manifest={
-      name:daysLabel(days)+" — neet2027tracker",
+      name:daysLabel(days)+" — Neet 2027 Tracker",
       short_name:(days!==null&&days>0)?days+"d to NEET":daysLabel(days),
       description:"A calm NEET study tracker: chapters, spaced revision, test scores, error notebook and daily plan.",
       id:scope, start_url:base, scope:scope,
-      display:"standalone", background_color:"#f6f1e6", theme_color:"#0f172a",
+      display:"standalone", background_color:"#0B1220", theme_color:"#0B1220",
       icons:[
         {src:hsCache.icon512,sizes:"512x512",type:"image/png",purpose:"any"},
         {src:hsCache.icon192,sizes:"192x192",type:"image/png",purpose:"any"},
@@ -835,7 +967,7 @@ checkHostedManifest();
 function updateHomeScreen(force){
   var days=daysLeft();
   var key=String(days)+"|"+state.settings.examDate;
-  document.title=daysLabel(days)+" — neet2027tracker";
+  document.title=daysLabel(days)+" — Neet 2027 Tracker";
   var appleTitle=document.querySelector('meta[name="apple-mobile-web-app-title"]');
   if(appleTitle) appleTitle.setAttribute("content",(days!==null&&days>0)?days+"d to NEET":daysLabel(days));
   try{
@@ -897,7 +1029,7 @@ window.addEventListener("appinstalled",function(){
 
 /* ---------- UI state, toast, undo ---------- */
 var ui={ tab:"today", filter:"all", chView:"next", search:"", expanded:null,
-  chMode:"simple", simpleSubject:"all", simpleFilter:"all", simpleSearch:"",
+  chMode:"simple", simpleSubject:"all", simpleFilter:"all", simpleSearch:"", simpleCollapsed:{},
   draft:null, fixMockId:"", fixAddedFor:"", errSubject:"botany", errType:"concept", errFilter:"all",
   onboard:{type:"",target:650,date:EXPECTED_EXAM_DATE}, confirmReset:false, showInstallGuide:false,
   unitExpanded:null, unitFilter:null, syllabusSubject:"physics",
@@ -1493,10 +1625,11 @@ function chapterHint(c){
   return "";
 }
 function chapterRow(c,showSubject){
-  var html='<div class="ch-row"><button class="ch-name" data-act="ch-expand" data-arg="'+c.id+'">'+esc(c.name)
+  var p0=peek(c.id), isDone=!!(p0&&p0.status==="done"), doing=!!(p0&&p0.status==="in_progress");
+  var html='<div class="ch-row'+(isDone?" is-done":"")+'"><button class="ch-name" data-act="ch-expand" data-arg="'+c.id+'">'+esc(c.name)
     +'<span class="tag">'+(showSubject?subjLabel(c.subject)+" · ":"")+"Class "+esc(c.cls)+"</span>"+chapterHint(c)
     +(peek(c.id)&&peek(c.id).note?'<div class="small muted">'+esc(peek(c.id).note)+"</div>":"")
-    +"</button>"+pyqColumn(c)+statusBtn(c)+"</div>";
+    +"</button>"+pyqColumn(c)+'<div class="si-right"><span class="state-tag'+(isDone?" done":"")+'">'+(isDone?"Done":doing?"Doing":"Left")+"</span>"+statusBtn(c)+"</div></div>";
   if(ui.expanded===c.id) html+=chapterDetails(c);
   return html;
 }
@@ -1557,28 +1690,28 @@ function simpleChecklistHtml(){
       +'<p class="small muted" style="margin:4px 0 10px">Showing only this unit\'s chapters.</p>'
       +'<button class="btn secondary" data-act="unit-clear">Show all chapters</button></section>';
   }
-  html+='<section class="card"><div class="simple-count">'+totalDone+" of "+CHAPTERS.length+" chapters done ("+pct+"%)</div>"
+  var totalLeft=CHAPTERS.length-totalDone;
+  html+='<section class="card si-stats"><div class="si-stat-row">'
+    +'<div class="si-stat"><span class="si-stat-num">'+totalDone+'<span class="si-stat-of">/'+CHAPTERS.length+'</span></span><span class="si-stat-lab">Chapters done</span></div>'
+    +'<div class="si-stat"><span class="si-stat-num amber">'+totalLeft+'</span><span class="si-stat-lab">Left</span></div>'
+    +'<div class="si-stat"><span class="si-stat-num green">'+pct+'%</span><span class="si-stat-lab">Complete</span></div>'
+    +"</div>"
     +'<div class="bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Chapters done"><i style="width:'+pct+'%"></i></div>'
     +'<p class="muted small" style="margin:10px 0 0">'+esc(t("tickHint"))+"</p>"
+    +"</section>";
+  html+='<section class="card si-controls">'
+    +'<div class="segmented" role="group" aria-label="Filter chapters">'
+    +[["all",t("allLabel")],["remaining",t("remaining")],["done",t("doneLabel")]].map(function(x){
+        return '<button class="'+(ui.simpleFilter===x[0]?"on":"")+'" data-act="simple-filter" data-arg="'+x[0]+'" aria-pressed="'+(ui.simpleFilter===x[0])+'">'+esc(x[1])+"</button>";
+      }).join("")
+    +"</div>"
+    +'<input type="text" id="simple-search" placeholder="Search a chapter… (e.g. electrostatics)" value="'+esc(ui.simpleSearch)+'" data-input="simple-search" aria-label="Search a chapter">'
     +'<div class="simple-subj">'
     +'<button class="chip'+(ui.simpleSubject==="all"?" on":"")+'" data-act="simple-subject" data-arg="all" aria-pressed="'+(ui.simpleSubject==="all")+'"><b>'+esc(t("allLabel"))+" subjects</b><span>"+totalDone+"/"+CHAPTERS.length+" done</span></button>"
     +stats.map(function(s){
-        return '<button class="chip'+(ui.simpleSubject===s.id?" on":"")+'" data-act="simple-subject" data-arg="'+s.id+'" aria-pressed="'+(ui.simpleSubject===s.id)+'"><b style="color:'+(ui.simpleSubject===s.id?"inherit":s.color)+'">'+s.label+"</b><span>"+s.done+"/"+s.total+" done</span></button>";
+        return '<button class="chip'+(ui.simpleSubject===s.id?" on":"")+'" data-act="simple-subject" data-arg="'+s.id+'" aria-pressed="'+(ui.simpleSubject===s.id)+'"><b>'+s.label+"</b><span>"+s.done+"/"+s.total+" done</span></button>";
       }).join("")
-    +"</div>"
-    +stats.map(function(s){
-        return '<div class="subj-row"><span style="color:'+s.color+';font-weight:700">'+s.label+'</span>'
-          +'<div class="bar"><i style="width:'+s.pct+"%;background:"+s.color+'"></i></div>'
-          +"<span>"+s.done+"/"+s.total+"</span></div>";
-      }).join("")
-    +"</section>";
-  html+='<section class="card">'
-    +'<input type="text" id="simple-search" placeholder="Search a chapter… (e.g. electrostatics)" value="'+esc(ui.simpleSearch)+'" data-input="simple-search" aria-label="Search a chapter">'
-    +'<div class="chips">'
-    +[["all",t("allLabel")],["remaining",t("remaining")],["done",t("doneLabel")]].map(function(x){
-        return '<button class="chip'+(ui.simpleFilter===x[0]?" on":"")+'" data-act="simple-filter" data-arg="'+x[0]+'" aria-pressed="'+(ui.simpleFilter===x[0])+'">'+esc(x[1])+"</button>";
-      }).join("")
-    +"</div>";
+    +"</div></section>";
   var shown=0;
   SUBJECTS.forEach(function(s){
     if(ui.simpleSubject!=="all"&&ui.simpleSubject!==s.id) return;
@@ -1599,23 +1732,33 @@ function simpleChecklistHtml(){
     if(!rows.length) return;
     shown+=rows.length;
     var st=stats.filter(function(x){return x.id===s.id;})[0];
-    html+='<div class="group-title" style="color:'+s.color+'">'+s.label+" · "+st.done+"/"+st.total+"</div>";
-    rows.forEach(function(c){
+    var collapsed=!!ui.simpleCollapsed[s.id]&&!q;
+    var order={}; CHAPTERS.filter(function(c){return c[2]===s.id;}).forEach(function(c,i){order[c[0]]=i+1;});
+    html+='<section class="card si-subject">'
+      +'<button class="si-subject-head" data-act="simple-collapse" data-arg="'+s.id+'" aria-expanded="'+(!collapsed)+'">'
+      +'<span class="grow"><span class="si-subject-name">'+s.label+"</span>"
+      +'<span class="si-subject-meta">45 questions · 180 marks · '+st.pct+"% complete</span></span>"
+      +'<span class="si-chevron" aria-hidden="true">'+(collapsed?"›":"▾")+"</span></button>"
+      +'<div class="si-subject-counts"><span class="green">'+st.done+" completed</span>"
+      +'<span class="amber">'+(st.total-st.done)+" left</span></div>"
+      +'<div class="bar"><i style="width:'+st.pct+'%"></i></div>';
+    if(!collapsed) rows.forEach(function(c){
       var p=peek(c.id), isDone=!!(p&&p.status==="done"), doing=!!(p&&p.status==="in_progress");
       var cu=chapterUnit[c.id];
       html+='<div class="simple-row'+(isDone?" is-done":"")+'">'
         +'<button class="simple-tick'+(isDone?" done":"")+'" data-act="simple-tick" data-arg="'+c.id+'" aria-pressed="'+isDone+'" aria-label="'+(isDone?"Untick ":"Tick ")+esc(c.name)+(isDone?" (done)":" complete")+'">'+(isDone?"✓":"")+"</button>"
-        +'<div class="grow"><div class="simple-name">'+esc(c.name)+(doing?' <span class="pill warn">Doing</span>':"")+"</div>"
+        +'<div class="grow"><div class="simple-name"><span class="si-num">'+order[c.id]+".</span> "+esc(c.name)+"</div>"
         +'<div class="small muted">Class '+esc(c.cls)+(cu?" · Unit "+cu.unit+": "+esc(cu.name):"")+"</div></div>"
-        +pyqColumn(c)+"</div>";
+        +'<div class="si-right"><span class="state-tag'+(isDone?" done":"")+'">'+(isDone?"Done":doing?"Doing":"Left")+"</span>"
+        +pyqColumn(c)+"</div></div>";
     });
+    html+="</section>";
   });
   if(!shown){
-    html+='<div class="empty">'+(q?"No chapter matches that search. Check the spelling."
+    html+='<section class="card"><div class="empty">'+(q?"No chapter matches that search. Check the spelling."
       :ui.simpleFilter==="done"?"Nothing ticked yet. Tick your first chapter ✓"
-      :"All done here. Nothing remaining in this list.")+"</div>";
+      :"All done here. Nothing remaining in this list.")+"</div></section>";
   }
-  html+="</section>";
   return html;
 }
 function viewChapters(){
@@ -1659,7 +1802,7 @@ function viewChapters(){
           &&(!ui.unitFilter||ui.unitFilter.ids.indexOf(c.id)>=0);});
       if(!rows.length) return;
       shown+=rows.length;
-      html+='<div class="group-title" style="color:'+s.color+'">'+s.label+"</div>";
+      html+='<div class="group-title">'+s.label+"</div>";
       var lastGroup="";
       rows.forEach(function(c){
         if(c.group!==lastGroup){ lastGroup=c.group; html+='<div class="small muted" style="margin:10px 0 2px"><b>'+esc(c.group)+"</b></div>"; }
@@ -1792,7 +1935,7 @@ function viewTestForm(){
     +'<input type="number" inputmode="numeric" min="-180" max="720" id="draft-total-input" value="'+esc(d.totalEdited?d.total:draftSubjectSum(d))+'" data-input="draft-total" aria-label="Total score">'
     +'<div class="grid2">'
     +SUBJECTS.map(function(s){
-        return '<div><label class="lab" style="color:'+s.color+'">'+s.label+' (out of 180)</label>'
+        return '<div><label class="lab">'+s.label+' (out of 180)</label>'
           +'<input type="number" inputmode="numeric" min="-45" max="180" value="'+esc(d[s.id])+'" data-input="draft-subject" data-arg="'+s.id+'" aria-label="'+s.label+' score"></div>';
       }).join("")
     +"</div>"
@@ -2102,12 +2245,12 @@ function downloadBlob(blob,filename){
   setTimeout(function(){URL.revokeObjectURL(a.href);},3000);
 }
 function saveBackup(){
-  var filename="neet2027tracker-backup-"+todayStr()+".json";
+  var filename="neet-2027-tracker-backup-"+todayStr()+".json";
   var blob=new Blob([exportJSON()],{type:"application/json"});
   var file=null;
   try{ file=new File([blob],filename,{type:"application/json"}); }catch(e){}
   if(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
-    navigator.share({title:"neet2027tracker backup",text:"My neet2027tracker backup — keep it in Telegram Saved Messages.",files:[file]})
+    navigator.share({title:"Neet 2027 Tracker backup",text:"My Neet 2027 Tracker backup — keep it in Telegram Saved Messages.",files:[file]})
       .then(function(){ markBackedUp(); render(); toast("Backup saved ✓ "+lastBackupText()+"."); })
       .catch(function(err){
         if(err&&err.name==="AbortError") return;
@@ -2164,9 +2307,9 @@ function copyText(text,okMsg){
 }
 function shareTracker(){
   var url=window.location.href;
-  var text="neet2027tracker — chapters, revision, tests and error notebook in one calm page. Your progress saves on your phone.";
+  var text="Neet 2027 Tracker — chapters, revision, tests and error notebook in one calm page. Your progress saves on your phone.";
   if(navigator.share){
-    navigator.share({title:"neet2027tracker",text:text,url:url}).catch(function(){});
+    navigator.share({title:"Neet 2027 Tracker",text:text,url:url}).catch(function(){});
   } else copyText(url,"Link copied — paste it on Telegram or WhatsApp");
 }
 function weeklyStats(){
@@ -2182,11 +2325,11 @@ function weeklyCardBlob(callback){
   var s=weeklyStats();
   var c=document.createElement("canvas"); c.width=1080; c.height=1350;
   var ctx=c.getContext("2d");
-  ctx.fillStyle="#f6f1e6"; ctx.fillRect(0,0,1080,1350);
-  ctx.fillStyle="#0f172a"; rr(ctx,60,60,960,1230,48); ctx.fill();
+  ctx.fillStyle="#0B1220"; ctx.fillRect(0,0,1080,1350);
+  ctx.fillStyle="#111C31"; rr(ctx,60,60,960,1230,48); ctx.fill();
   ctx.fillStyle="#ffffff"; ctx.textAlign="left"; ctx.textBaseline="alphabetic";
   ctx.font="700 44px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
-  ctx.fillText("neet2027tracker",120,190);
+  ctx.fillText("Neet 2027 Tracker",120,190);
   ctx.font="800 92px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
   ctx.fillText("This week",120,310);
   ctx.font="600 58px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
@@ -2197,7 +2340,7 @@ function weeklyCardBlob(callback){
     (s.daysLeft===null?"One step at a time":s.daysLeft+" days to NEET")
   ];
   lines.forEach(function(line,i){
-    ctx.beginPath(); ctx.fillStyle="#f5c542";
+    ctx.beginPath(); ctx.fillStyle="#2FBF71";
     ctx.arc(150,470+i*150,16,0,Math.PI*2); ctx.fill();
     ctx.fillStyle="#ffffff";
     ctx.fillText(line,200,492+i*150);
@@ -2220,12 +2363,12 @@ function shareWeeklyCard(){
   weeklyCardBlob(function(blob){
     if(!blob){ toast("Could not make the card on this phone."); return; }
     var file=null;
-    try{ file=new File([blob],"neet2027tracker-week.png",{type:"image/png"}); }catch(e){}
+    try{ file=new File([blob],"neet-2027-tracker-week.png",{type:"image/png"}); }catch(e){}
     if(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
-      navigator.share({title:"My NEET week",text:"This week on neet2027tracker — one calm step at a time.",files:[file]})
-        .catch(function(err){ if(!(err&&err.name==="AbortError")) downloadBlob(blob,"neet2027tracker-week.png"); });
+      navigator.share({title:"My NEET week",text:"This week on Neet 2027 Tracker — one calm step at a time.",files:[file]})
+        .catch(function(err){ if(!(err&&err.name==="AbortError")) downloadBlob(blob,"neet-2027-tracker-week.png"); });
     } else {
-      downloadBlob(blob,"neet2027tracker-week.png");
+      downloadBlob(blob,"neet-2027-tracker-week.png");
       toast("Week card downloaded — share it on Telegram or WhatsApp.");
     }
   });
@@ -2243,7 +2386,7 @@ function downloadCalendarReminder(){
     "DURATION:PT10M",
     "RRULE:FREQ=DAILY",
     "SUMMARY:NEET: 10-minute check",
-    "DESCRIPTION:Open neet2027tracker, tick today's target, revise one chapter. "+url,
+    "DESCRIPTION:Open Neet 2027 Tracker, tick today's target, revise one chapter. "+url,
     "BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:NEET: 10-minute check","END:VALARM",
     "END:VEVENT","END:VCALENDAR"].join("\r\n");
   downloadBlob(new Blob([ics],{type:"text/calendar"}),"neet-daily-reminder.ics");
@@ -2655,6 +2798,7 @@ document.addEventListener("click",function(ev){
   else if(act==="ch-mode"){ ui.chMode=arg; render(); }
   else if(act==="simple-subject"){ ui.simpleSubject=arg; render(); }
   else if(act==="simple-filter"){ ui.simpleFilter=arg; render(); }
+  else if(act==="simple-collapse"){ ui.simpleCollapsed[arg]=!ui.simpleCollapsed[arg]; render(); }
   else if(act==="simple-tick"){
     var sp0=peek(arg), wasDone=!!(sp0&&sp0.status==="done");
     var chName=chapterById[arg]?chapterById[arg].name:"Chapter";
@@ -2923,7 +3067,7 @@ document.addEventListener("click",function(ev){
   else if(act==="set-target"){ state.settings.targetScore=num(arg); save(); render(); }
   else if(act==="export-download"){
     downloadBlob(new Blob([exportJSON()],{type:"application/json"}),
-      "neet2027tracker-backup-"+todayStr()+".json");
+      "neet-2027-tracker-backup-"+todayStr()+".json");
     markBackedUp(); render(); toast("Backup downloaded. Keep it safe.");
   }
   else if(act==="export-copy"){
