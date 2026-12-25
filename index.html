@@ -28,11 +28,7 @@ button{cursor:pointer;min-height:48px}
 .hello{font-size:16px;color:var(--dim)}
 .hello b{display:block;font-size:21px;color:var(--text);letter-spacing:-.01em}
 .top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.lang-switch{display:flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;background:var(--surface)}
-.lang-switch button{border:0;background:transparent;padding:8px 14px;font-weight:700;color:var(--dim);flex:1}
-.sheet .lang-switch{width:100%}
-.lang-switch button.on{background:var(--accent);color:var(--on-accent)}
-.share-btn{background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:10px 18px;font-weight:700}
+.sheet .share-btn{background:var(--accent);color:var(--on-accent);border:0;border-radius:999px;padding:10px 18px;font-weight:700}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:14px}
 .card.hero{background:var(--accent-soft)}
 .card.main-card{padding:22px 18px}
@@ -265,9 +261,6 @@ h3{color:var(--text)}
 .btn.secondary{background:transparent;color:var(--text);border:1px solid var(--border);box-shadow:none}
 .link-btn{color:var(--sky)}
 .share-btn{background:var(--sky);color:var(--on-sky)}
-.lang-switch{background:var(--surface);border-color:var(--border)}
-.lang-switch button{color:var(--dim)}
-.lang-switch button.on{background:var(--sky);color:var(--on-sky)}
 .chip{background:var(--surface);border-color:var(--border);color:var(--text);border-radius:999px}
 .chip.on{background:var(--sky);color:var(--on-sky);border-color:var(--sky)}
 input[type=text],input[type=number],input[type=date],input[type=time],select,textarea{background:var(--bg);border-color:var(--border);color:var(--text);border-radius:12px}
@@ -364,6 +357,59 @@ nav.tabs button.on{color:var(--sky);box-shadow:inset 0 2px 0 var(--accent)}
 .pyq-review-q{border-top-color:var(--border)}
 @media(max-width:480px){.wrap{padding:14px 12px 26px}.card{padding:16px}.si-subject{padding:14px 12px 6px}.cd-days{font-size:52px}.si-stat-num{font-size:28px}.pyq-btn{min-width:66px}.status-btn{min-width:82px}}
 
+
+/* ---------- three goal circles + compact subjects ---------- */
+.simple-row,.ch-row{flex-direction:column;align-items:stretch;gap:0}
+.simple-row.is-partial,.ch-row.is-partial{background:#101E33}
+.chapter-head{display:flex;align-items:flex-start;gap:10px}
+.chapter-head .grow{min-width:0}
+.chapter-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
+.chapter-foot .pyq-btn{min-height:48px}
+.chapter-foot .foot-note{font-size:13px;color:var(--dim)}
+.goal-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.goal-btn{display:flex;flex-direction:column;align-items:center;gap:5px;background:transparent;border:1px solid var(--border);border-radius:14px;padding:9px 4px 8px;min-height:96px;color:var(--dim)}
+.goal-label{font-size:13px;font-weight:800;line-height:1.2;text-align:center;color:var(--text);min-height:32px;display:flex;align-items:center}
+.goal-circle{width:38px;height:38px;border-radius:50%;border:2px solid #3D5175;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff;background:transparent}
+.goal-state{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--warn)}
+.goal-btn.done{background:var(--accent-soft);border-color:var(--accent)}
+.goal-btn.done .goal-circle{background:var(--accent);border-color:var(--accent)}
+.goal-btn.done .goal-state{color:var(--accent)}
+.state-tag.partial{color:var(--sky)}
+.state-tag{white-space:nowrap;padding-top:4px}
+.simple-subj{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.simple-subj .chip{padding:7px 11px;min-height:48px;font-size:14px;line-height:1.25;text-align:center}
+.simple-subj .chip b{display:inline;font-size:14px}
+.simple-subj .chip span{display:inline;font-size:12px;margin-left:5px}
+.card.si-controls{padding:14px}
+.si-controls .segmented{margin-bottom:10px}
+.si-subject{padding:12px 14px 6px}
+.si-subject-head{min-height:48px;padding:0 0 2px}
+.si-subject-name{display:inline;font-size:17px}
+.si-subject-meta{display:inline;margin-left:8px;font-size:12px}
+.si-subject-counts{font-size:13px;margin:0 0 6px}
+.si-chevron{font-size:16px}
+.subj-row{margin-top:6px;font-size:14px}
+.mode-toggle{padding:3px;margin-bottom:10px}
+.mode-toggle button{min-height:48px;padding:8px 10px;font-size:14px}
+.segmented button{min-height:48px;padding:8px 6px;font-size:14px}
+@media(max-width:480px){.si-subject{padding:10px 12px 4px}.goal-btn{min-height:94px;padding:8px 2px 7px}.goal-label{font-size:12.5px}}
+nav.tabs{grid-template-columns:.9fr .9fr 1.55fr .8fr}
+nav.tabs button{font-size:13px;line-height:1.15;padding:8px 2px 7px;min-height:64px}
+nav.tabs button svg{width:21px;height:21px}
+/* compact icons (~40% smaller); goal tick circles stay big */
+nav.tabs button svg{width:15px;height:15px}
+nav.tabs button{min-height:56px}
+.menu-item{padding:12px 14px;margin-bottom:8px}
+.menu-item .ic{font-size:14px}
+.install-icon{width:44px;height:44px;border-radius:12px}
+.slot-num{width:20px;height:20px;font-size:12px}
+.tick{width:38px;height:38px;font-size:16px}
+.si-chevron{font-size:14px}
+.unit-num{font-size:12px;padding:3px 8px;min-width:52px}
+.dot{width:14px;height:14px;font-size:9px}
+.pyq-opt .letter{width:22px;height:22px;font-size:13px}
+.hello b{font-size:21px}
+.wrap{padding-top:12px}
 </style>
 </head>
 <body>
@@ -381,31 +427,33 @@ nav.tabs button.on{color:var(--sky);box-shadow:inset 0 2px 0 var(--accent)}
 <script>
 "use strict";
 /* ============================================================
-   Neet 2027 Tracker — Version 1.6
+   Neet 2027 Tracker — Version 1.7
    Progress is saved on the student's own phone under ONE stable
    key. Future updates must keep this key and migrate the shape,
    never wipe it. No login, no server, no rank prediction.
    ============================================================ */
 var CONFIG = {
-  version: "1.6",
+  version: "1.7",
   appName: "Neet 2027 Tracker",
   expectedExamDate: "2027-05-02",
   banner: "",
   syllabusSource: "Source: NMC UGMEB NEET (UG) 2026 syllabus. Checked on 19 Dec 2026. The 2027 syllabus is not announced yet.",
   whatsNew: [
+    "Chapters open first now — Chapters, Today, Full length chapter test, More",
+    "Every chapter now has 3 goal circles — Chapter done, NCERT read, Quick PYQ. Tick any one or two; all 3 ticked means the chapter is fully done (partial shows 1/3 or 2/3)",
+    "English only now (language switch removed), and subject cards are about 40% smaller so you can see the chapters below",
     "Renamed Neet 2027 Tracker, with a new dark-navy front end: flat cards, green done, amber left, sky-blue active tabs — same tracker, same progress inside",
     "Home-screen name and icon now update automatically about once a day on Android Chrome — 128 days, 127 days… (can lag a day; old installs may need remove + add once)",
     "9 quick PYQs after chapters (80 of 83 chapters ready): tick complete, then a 9-minute CBT test with real NEET PYQs, tagged by year",
     "Live countdown on Today: days, hours and minutes big, seconds tiny",
-    "Today's targets: 4 slots on the front page — chhote target se shuru karo",
+    "Today's targets: 4 slots on the front page — start with a small target",
     "Add test score button on Today, with your latest score and gap to target",
     "Simple checklist in Chapters: tick any of the 83 chapters complete — it stays in sync with Detailed view",
     "Calmer Today screen: one Start here card, short checklist",
     "Save backup to Telegram Saved Messages, restore on a new phone",
     "Welcome-back restart after missed days — no guilt, no pile-up",
     "Quick test entry with 5 numbers, Fix these 3 first",
-    "Retry mistakes, Doubts list, study timer, dark mode",
-    "English / Hinglish labels"
+    "Retry mistakes, Doubts list, study timer, dark mode"
   ]
 };
 var STORAGE_KEY = "neet-tracker-v1";
@@ -435,18 +483,12 @@ var METHODS = [
   {id:"mixed",label:"Mixed test",hint:"Mix this chapter with 2–3 others and re-read your error notebook entries for it."}
 ];
 var STRINGS = {
-  en:{hello:"Neet 2027 Tracker",sub:"Hello, future doctor · One calm step at a time.",today:"Today",chapters:"Chapters",tests:"Tests",more:"More",
+  en:{hello:"Neet 2027 Tracker",sub:"Hello, future doctor · One calm step at a time.",today:"Today",chapters:"Chapters",tests:"Full length chapter test",more:"More",
       startHere:"Start here",start:"Start",swap:"Swap",about20:"about 20 min",checklist:"Today's checklist",
       doneToday:"Done for today ✓",rest:"Rest / light day",seeProgress:"See my progress",hideProgress:"Hide progress",
       waiting:"Waiting",showMore:"Show {n} more",showLess:"Show less",oneStep:"One step at a time.",
       simpleChecklist:"Simple checklist",detailed:"Detailed",allLabel:"All",remaining:"Remaining",doneLabel:"Done",
-      tickHint:"Tick a chapter when it is complete — then try its 9 quick PYQs (9 minutes, real NEET questions). The PYQ column beside the tick shows your score."},
-  hi:{hello:"Neet 2027 Tracker",sub:"Namaste, future doctor · Ek-ek kadam, aaram se.",today:"Aaj",chapters:"Chapters",tests:"Tests",more:"More",
-      startHere:"Yahan se shuru karo",start:"Shuru karo",swap:"Badlo",about20:"lagbhag 20 min",checklist:"Aaj ki checklist",
-      doneToday:"Aaj ke liye bas ✓",rest:"Rest / halka din",seeProgress:"Meri progress dekho",hideProgress:"Progress chhupao",
-      waiting:"Waiting",showMore:"{n} aur dikhao",showLess:"Kam dikhao",oneStep:"Ek-ek kadam.",
-      simpleChecklist:"Simple checklist",detailed:"Detailed",allLabel:"Sab",remaining:"Baki hai",doneLabel:"Ho gaya",
-      tickHint:"Chapter complete ho jaye to tick karo — phir uske 9 quick PYQs do (9 minute, real NEET questions). Tick ke paas PYQ column mein score dikhega."}
+      tickHint:"Each chapter has 3 goal circles: Chapter done, NCERT read and Quick PYQ. Tick any one or two — all 3 ticked means the chapter is fully done."}
 };
 var CHAPTERS = [["phy-units-measurements", "Units and Measurements", "physics", "Class 11", "11"], ["phy-motion-straight-line", "Motion in a Straight Line", "physics", "Class 11", "11"], ["phy-motion-plane", "Motion in a Plane", "physics", "Class 11", "11"], ["phy-laws-of-motion", "Laws of Motion", "physics", "Class 11", "11"], ["phy-work-energy-power", "Work, Energy and Power", "physics", "Class 11", "11"], ["phy-rotational-motion", "System of Particles and Rotational Motion", "physics", "Class 11", "11"], ["phy-gravitation", "Gravitation", "physics", "Class 11", "11"], ["phy-mechanical-solids", "Mechanical Properties of Solids", "physics", "Class 11", "11"], ["phy-mechanical-fluids", "Mechanical Properties of Fluids", "physics", "Class 11", "11"], ["phy-thermal-properties", "Thermal Properties of Matter", "physics", "Class 11", "11"], ["phy-thermodynamics", "Thermodynamics", "physics", "Class 11", "11"], ["phy-kinetic-theory", "Kinetic Theory", "physics", "Class 11", "11"], ["phy-oscillations", "Oscillations", "physics", "Class 11", "11"], ["phy-waves", "Waves", "physics", "Class 11", "11"], ["phy-electric-charges-fields", "Electric Charges and Fields", "physics", "Class 12", "12"], ["phy-electrostatic-potential", "Electrostatic Potential and Capacitance", "physics", "Class 12", "12"], ["phy-current-electricity", "Current Electricity", "physics", "Class 12", "12"], ["phy-moving-charges-magnetism", "Moving Charges and Magnetism", "physics", "Class 12", "12"], ["phy-magnetism-matter", "Magnetism and Matter", "physics", "Class 12", "12"], ["phy-electromagnetic-induction", "Electromagnetic Induction", "physics", "Class 12", "12"], ["phy-alternating-current", "Alternating Current", "physics", "Class 12", "12"], ["phy-electromagnetic-waves", "Electromagnetic Waves", "physics", "Class 12", "12"], ["phy-ray-optics", "Ray Optics and Optical Instruments", "physics", "Class 12", "12"], ["phy-wave-optics", "Wave Optics", "physics", "Class 12", "12"], ["phy-dual-nature", "Dual Nature of Radiation and Matter", "physics", "Class 12", "12"], ["phy-atoms", "Atoms", "physics", "Class 12", "12"], ["phy-nuclei", "Nuclei", "physics", "Class 12", "12"], ["phy-semiconductor", "Semiconductor Electronics", "physics", "Class 12", "12"], ["phy-experimental-skills", "Experimental Skills", "physics", "Practical", "11-12"], ["chem-basic-concepts", "Some Basic Concepts of Chemistry", "chemistry", "Physical Chemistry", "11"], ["chem-structure-of-atom", "Structure of Atom", "chemistry", "Physical Chemistry", "11"], ["chem-chemical-bonding", "Chemical Bonding and Molecular Structure", "chemistry", "Physical Chemistry", "11"], ["chem-thermodynamics", "Thermodynamics", "chemistry", "Physical Chemistry", "11"], ["chem-solutions", "Solutions", "chemistry", "Physical Chemistry", "12"], ["chem-equilibrium", "Equilibrium", "chemistry", "Physical Chemistry", "11"], ["chem-redox", "Redox Reactions", "chemistry", "Physical Chemistry", "11"], ["chem-electrochemistry", "Electrochemistry", "chemistry", "Physical Chemistry", "12"], ["chem-chemical-kinetics", "Chemical Kinetics", "chemistry", "Physical Chemistry", "12"], ["chem-classification-periodicity", "Classification of Elements and Periodicity in Properties", "chemistry", "Inorganic Chemistry", "11"], ["chem-p-block", "The p-Block Elements", "chemistry", "Inorganic Chemistry", "12"], ["chem-d-f-block", "The d- and f-Block Elements", "chemistry", "Inorganic Chemistry", "12"], ["chem-coordination-compounds", "Coordination Compounds", "chemistry", "Inorganic Chemistry", "12"], ["chem-goc", "Organic Chemistry: Some Basic Principles and Techniques", "chemistry", "Organic Chemistry", "11"], ["chem-purification", "Purification and Characterisation of Organic Compounds", "chemistry", "Organic Chemistry", "11"], ["chem-hydrocarbons", "Hydrocarbons", "chemistry", "Organic Chemistry", "11"], ["chem-haloalkanes", "Haloalkanes and Haloarenes", "chemistry", "Organic Chemistry", "12"], ["chem-alcohols-phenols-ethers", "Alcohols, Phenols and Ethers", "chemistry", "Organic Chemistry", "12"], ["chem-aldehydes-ketones-acids", "Aldehydes, Ketones and Carboxylic Acids", "chemistry", "Organic Chemistry", "12"], ["chem-amines", "Amines", "chemistry", "Organic Chemistry", "12"], ["chem-biomolecules", "Biomolecules", "chemistry", "Organic Chemistry", "12"], ["chem-practical-chemistry", "Principles Related to Practical Chemistry", "chemistry", "Practical Chemistry", "11-12"], ["bot-living-world", "The Living World", "botany", "Class 11", "11"], ["bot-biological-classification", "Biological Classification", "botany", "Class 11", "11"], ["bot-plant-kingdom", "Plant Kingdom", "botany", "Class 11", "11"], ["bot-morphology-flowering", "Morphology of Flowering Plants", "botany", "Class 11", "11"], ["bot-anatomy-flowering", "Anatomy of Flowering Plants", "botany", "Class 11", "11"], ["bot-cell-unit-life", "Cell: The Unit of Life", "botany", "Class 11", "11"], ["bot-cell-cycle", "Cell Cycle and Cell Division", "botany", "Class 11", "11"], ["bot-photosynthesis", "Photosynthesis in Higher Plants", "botany", "Class 11", "11"], ["bot-respiration-plants", "Respiration in Plants", "botany", "Class 11", "11"], ["bot-plant-growth", "Plant Growth and Development", "botany", "Class 11", "11"], ["bot-sexual-reproduction-flowering", "Sexual Reproduction in Flowering Plants", "botany", "Class 12", "12"], ["bot-principles-inheritance", "Principles of Inheritance and Variation", "botany", "Class 12", "12"], ["bot-molecular-basis", "Molecular Basis of Inheritance", "botany", "Class 12", "12"], ["bot-microbes", "Microbes in Human Welfare", "botany", "Class 12", "12"], ["bot-organisms-populations", "Organisms and Populations", "botany", "Class 12", "12"], ["bot-ecosystem", "Ecosystem", "botany", "Class 12", "12"], ["bot-biodiversity", "Biodiversity and Conservation", "botany", "Class 12", "12"], ["zoo-animal-kingdom", "Animal Kingdom", "zoology", "Class 11", "11"], ["zoo-structural-organisation-animals", "Structural Organisation in Animals", "zoology", "Class 11", "11"], ["zoo-biomolecules", "Biomolecules", "zoology", "Class 11", "11"], ["zoo-breathing", "Breathing and Exchange of Gases", "zoology", "Class 11", "11"], ["zoo-body-fluids", "Body Fluids and Circulation", "zoology", "Class 11", "11"], ["zoo-excretory", "Excretory Products and their Elimination", "zoology", "Class 11", "11"], ["zoo-locomotion", "Locomotion and Movement", "zoology", "Class 11", "11"], ["zoo-neural", "Neural Control and Coordination", "zoology", "Class 11", "11"], ["zoo-chemical-coordination", "Chemical Coordination and Integration", "zoology", "Class 11", "11"], ["zoo-human-reproduction", "Human Reproduction", "zoology", "Class 12", "12"], ["zoo-reproductive-health", "Reproductive Health", "zoology", "Class 12", "12"], ["zoo-evolution", "Evolution", "zoology", "Class 12", "12"], ["zoo-human-health-disease", "Human Health and Disease", "zoology", "Class 12", "12"], ["zoo-biotech-principles", "Biotechnology: Principles and Processes", "zoology", "Class 12", "12"], ["zoo-biotech-applications", "Biotechnology and its Applications", "zoology", "Class 12", "12"]];
 var chapterById = {};
@@ -558,7 +600,7 @@ function errMeta(id){
   for(var i=0;i<all.length;i++) if(all[i].id===id) return all[i];
   return ERROR_TYPES[2];
 }
-function t(key){ var lang=(state&&state.settings.lang==="hi")?"hi":"en"; return STRINGS[lang][key]||STRINGS.en[key]||key; }
+function t(key){ return STRINGS.en[key]||key; }
 
 /* ---------- dates & small helpers ---------- */
 function todayStr(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
@@ -594,7 +636,7 @@ function migrate(raw){
       else if(typeof st[k]===typeof d[k]||d[k]===null) d[k]=st[k];
     });
     if(!d.examDate) d.examDate=EXPECTED_EXAM_DATE;
-    if(d.lang!=="hi") d.lang="en";
+    d.lang="en"; /* English only */
     if(["auto","light","dark"].indexOf(d.theme)<0) d.theme="auto";
   }
   if(raw.progress&&typeof raw.progress==="object") s.progress=raw.progress;
@@ -603,6 +645,29 @@ function migrate(raw){
   });
   if(raw.timer&&typeof raw.timer==="object"&&raw.timer.startedAt) s.timer=raw.timer;
   if(raw.pyqAttempts&&typeof raw.pyqAttempts==="object") s.pyqAttempts=raw.pyqAttempts;
+  /* Three goal circles per chapter: Chapter done / NCERT read /
+     Quick PYQ. Migrate older progress: a done chapter ticks goal 1,
+     the old NCERT flag ticks goal 2, and an existing 9-PYQ attempt
+     ticks goal 3. Explicit goal values always win, so a goal the
+     student unticked stays unticked. */
+  Object.keys(s.pyqAttempts).forEach(function(id){
+    if(chapterById[id]&&!s.progress[id])
+      s.progress[id]={status:"not_started",mastery:"",confidence:0,ncert:false,notes:false,
+        pyqA:0,pyqC:0,completedAt:null,lastRevised:null,nextRevision:null,revStage:0,note:""};
+  });
+  Object.keys(s.progress).forEach(function(id){
+    var p=s.progress[id]; if(!p||typeof p!=="object") return;
+    var g=(p.goals&&typeof p.goals==="object")?p.goals:{};
+    p.goals={
+      chapter:(typeof g.chapter==="boolean")?g.chapter:(p.status==="done"),
+      ncert:(typeof g.ncert==="boolean")?g.ncert:!!p.ncert,
+      pyq:(typeof g.pyq==="boolean")?g.pyq:!!s.pyqAttempts[id]
+    };
+    p.ncert=p.goals.ncert;
+    if(typeof p.started!=="boolean") p.started=(p.status==="in_progress");
+    var n=(p.goals.chapter?1:0)+(p.goals.ncert?1:0)+(p.goals.pyq?1:0);
+    p.status=(n===3)?"done":((n>0||p.started)?"in_progress":"not_started");
+  });
   /* normalise older error entries into wrong → right → why */
   s.errors.forEach(function(e){
     if(e.wrong===undefined) e.wrong="";
@@ -627,12 +692,81 @@ var state=loadState();
 function save(){ try{ localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); }catch(e){} }
 function prog(id){
   if(!state.progress[id]) state.progress[id]={status:"not_started",mastery:"",confidence:0,ncert:false,notes:false,
-    pyqA:0,pyqC:0,completedAt:null,lastRevised:null,nextRevision:null,revStage:0,note:""};
+    pyqA:0,pyqC:0,completedAt:null,lastRevised:null,nextRevision:null,revStage:0,note:"",
+    started:false,goals:{chapter:false,ncert:false,pyq:false}};
   var p=state.progress[id];
   if(p.note===undefined) p.note="";
   return p;
 }
 function peek(id){ return state.progress[id]||null; }
+/* One chapter = three goal circles, tickable in any order.
+   All three ticked = chapter fully complete (counts as done);
+   one or two ticked = partial (1/3, 2/3). */
+var GOALS=[
+  {id:"chapter",label:"Chapter done"},
+  {id:"ncert",label:"NCERT read"},
+  {id:"pyq",label:"Quick PYQ"}
+];
+function goalsOf(id){
+  var p=peek(id);
+  var attempt=!!(state.pyqAttempts&&state.pyqAttempts[id]);
+  if(!p) return {chapter:false,ncert:false,pyq:attempt};
+  var g=(p.goals&&typeof p.goals==="object")?p.goals:{};
+  return {
+    chapter:(typeof g.chapter==="boolean")?g.chapter:(p.status==="done"),
+    ncert:(typeof g.ncert==="boolean")?g.ncert:!!p.ncert,
+    pyq:(typeof g.pyq==="boolean")?g.pyq:attempt
+  };
+}
+function goalCount(id){ var g=goalsOf(id); return (g.chapter?1:0)+(g.ncert?1:0)+(g.pyq?1:0); }
+function isFullyDone(id){ return goalCount(id)===3; }
+function syncGoals(id){
+  var p=prog(id), g=goalsOf(id);
+  p.goals=g; p.ncert=g.ncert;
+  if(typeof p.started!=="boolean") p.started=false;
+  var n=(g.chapter?1:0)+(g.ncert?1:0)+(g.pyq?1:0);
+  p.status=(n===3)?"done":((n>0||p.started)?"in_progress":"not_started");
+  if(n===3&&!p.completedAt) p.completedAt=todayStr();
+  return p;
+}
+/* Toggle one goal circle. Ticking "Chapter done" sets the revision
+   date (existing behaviour); unticking it clears that schedule. */
+function setGoal(id,goalId,on){
+  var p=prog(id), g=goalsOf(id);
+  g[goalId]=!!on; p.goals=g;
+  if(goalId==="chapter"){
+    if(on){
+      if(!p.completedAt) p.completedAt=todayStr();
+      p.revStage=0;
+      p.nextRevision=addDays(todayStr(),state.settings.intervals[0]||1);
+      markActive();
+    } else {
+      p.completedAt=null; p.nextRevision=null; p.revStage=0;
+    }
+  } else if(on) markActive();
+  syncGoals(id);
+  return p;
+}
+function goalRowHtml(c){
+  var g=goalsOf(c.id);
+  return '<div class="goal-row" role="group" aria-label="Goals for '+esc(c.name)+'">'
+    +GOALS.map(function(x){
+      var on=!!g[x.id];
+      return '<button class="goal-btn'+(on?" done":"")+'" data-act="goal-tick" data-arg="'+c.id+'" data-val="'+x.id
+        +'" aria-pressed="'+on+'" aria-label="'+(on?"Untick ":"Tick ")+x.label+" for "+esc(c.name)+(on?" (done)":" (left)")+'">'
+        +'<span class="goal-label">'+x.label+"</span>"
+        +'<span class="goal-circle" aria-hidden="true">'+(on?"✓":"")+"</span>"
+        +'<span class="goal-state">'+(on?"Done":"Left")+"</span></button>";
+    }).join("")+"</div>";
+}
+function stateTagHtml(id){
+  var n=goalCount(id);
+  if(n===3) return '<span class="state-tag done">Done · 3/3</span>';
+  if(n>0) return '<span class="state-tag partial">'+n+"/3 goals</span>";
+  var p=peek(id);
+  if(p&&p.status==="in_progress") return '<span class="state-tag partial">Doing · 0/3</span>';
+  return '<span class="state-tag">Left · 0/3</span>';
+}
 function markActive(date){
   date=date||todayStr();
   if(state.activityDays.indexOf(date)<0) state.activityDays.push(date);
@@ -709,9 +843,10 @@ function phase(days){
 function subjectStats(){
   return SUBJECTS.map(function(s){
     var rows=CHAPTERS.filter(function(c){return c[2]===s.id;});
-    var done=rows.filter(function(c){var p=peek(c[0]);return p&&p.status==="done";}).length;
-    var doing=rows.filter(function(c){var p=peek(c[0]);return p&&p.status==="in_progress";}).length;
-    return {id:s.id,label:s.label,color:s.color,total:rows.length,done:done,doing:doing,pct:rows.length?Math.round(done/rows.length*100):0};
+    var done=rows.filter(function(c){return isFullyDone(c[0]);}).length;
+    var doing=rows.filter(function(c){var p=peek(c[0]);return !isFullyDone(c[0])&&p&&p.status==="in_progress";}).length;
+    var goals=rows.reduce(function(a,c){return a+goalCount(c[0]);},0);
+    return {id:s.id,label:s.label,color:s.color,total:rows.length,done:done,doing:doing,goals:goals,pct:rows.length?Math.round(done/rows.length*100):0};
   });
 }
 function isWeakChapter(id){ var p=peek(id); return !!(p&&p.mastery==="weak"); }
@@ -739,11 +874,11 @@ function weakChapters(){
     var score=0,reasons=[];
     if(p&&p.mastery==="weak"){score+=30;reasons.push("feels weak");}
     else if(p&&p.mastery==="average"){score+=14;reasons.push("okay, not strong yet");}
-    else if(p&&!p.mastery&&p.status==="done"){score+=10;reasons.push("done but not rated");}
+    else if(p&&!p.mastery&&goalsOf(c[0]).chapter){score+=10;reasons.push("done but not rated");}
     if(p&&p.confidence>0&&p.confidence<=2){score+=(3-p.confidence)*6;reasons.push("low confidence");}
     if(errs>0){score+=Math.min(errs*8,40);reasons.push(errs+" open mistake"+(errs>1?"s":""));}
     if(p&&p.pyqA>=10){var acc=Math.round(p.pyqC/p.pyqA*100); if(acc<65){score+=Math.round((65-acc)*0.6);reasons.push("PYQ accuracy "+acc+"%");}}
-    if(p&&p.status==="done"&&p.pyqA===0){score+=10;reasons.push("no PYQs yet");}
+    if(p&&goalsOf(c[0]).chapter&&!goalsOf(c[0]).pyq&&p.pyqA===0){score+=10;reasons.push("no PYQs yet");}
     if(p&&p.nextRevision&&p.nextRevision<todayStr()){score+=10;reasons.push("revision waiting");}
     if(score>0) rows.push({ch:chapterById[c[0]],score:score,reasons:reasons});
   });
@@ -922,8 +1057,8 @@ function setHostedManifestLink(){
 function applyFallbackManifest(days){
   try{
     if(!hsCache.icon512){ hsCache.icon512=drawDaysIcon(512,days); hsCache.icon192=drawDaysIcon(192,days); }
-    var base=window.location.href.split("#")[0];
-    var scope=base.replace(/[^\/]*(\?.*)?$/,"");
+    var base="./";
+    var scope="./";
     var manifest={
       name:daysLabel(days)+" — Neet 2027 Tracker",
       short_name:(days!==null&&days>0)?days+"d to NEET":daysLabel(days),
@@ -1028,7 +1163,7 @@ window.addEventListener("appinstalled",function(){
 });
 
 /* ---------- UI state, toast, undo ---------- */
-var ui={ tab:"today", filter:"all", chView:"next", search:"", expanded:null,
+var ui={ tab:"chapters", filter:"all", chView:"next", search:"", expanded:null,
   chMode:"simple", simpleSubject:"all", simpleFilter:"all", simpleSearch:"", simpleCollapsed:{},
   draft:null, fixMockId:"", fixAddedFor:"", errSubject:"botany", errType:"concept", errFilter:"all",
   onboard:{type:"",target:650,date:EXPECTED_EXAM_DATE}, confirmReset:false, showInstallGuide:false,
@@ -1066,7 +1201,7 @@ var ICONS={
   more:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>'
 };
 function renderTabs(){
-  var tabs=[["today",ICONS.today,t("today")],["chapters",ICONS.chapters,t("chapters")],
+  var tabs=[["chapters",ICONS.chapters,t("chapters")],["today",ICONS.today,t("today")],
             ["tests",ICONS.tests,t("tests")],["more",ICONS.more,t("more")]];
   document.getElementById("tabs").innerHTML=tabs.map(function(x){
     var on=(ui.tab===x[0])||(x[0]==="more"&&["revise","errors","planner","progress","settings","syllabus","doubts","backup"].indexOf(ui.tab)>=0);
@@ -1080,12 +1215,7 @@ function applyThemeLang(){
   else document.documentElement.removeAttribute("data-theme");
   document.getElementById("hello-title").textContent=t("hello");
   document.getElementById("top-sub").textContent=t("sub");
-  var lang=state.settings.lang;
-  document.getElementById("top-actions").innerHTML=!state.onboarded?"":(
-    '<div class="lang-switch" role="group" aria-label="Language">'
-    +'<button data-act="lang" data-arg="en" class="'+(lang!=="hi"?"on":"")+'">English</button>'
-    +'<button data-act="lang" data-arg="hi" class="'+(lang==="hi"?"on":"")+'">Hinglish</button></div>'
-    +(shareEligible()?'<button class="share-btn" data-act="share">Share ↗</button>':""));
+  document.getElementById("top-actions").innerHTML="";
 }
 function isInAppBrowser(){
   var ua=navigator.userAgent||"";
@@ -1098,8 +1228,7 @@ function renderInApp(){
   if(isInAppBrowser()&&!state.settings.inAppDismissed){
     html+='<section class="card hero" role="alert"><h2>Open in Chrome so your progress stays safe</h2>'
       +'<p style="margin:0 0 12px">Tap <b>⋮</b> → <b>Open in Chrome</b>. Inside Telegram / Instagram, saved progress can be lost.</p>'
-      +'<div class="btn-row"><button class="btn" data-act="copy-link">Copy link</button>'
-      +'<button class="btn secondary" data-act="inapp-continue">Continue here</button></div></section>';
+      +'<button class="btn secondary" data-act="inapp-continue">Continue here</button></section>';
   }
   el.innerHTML=html;
 }
@@ -1151,11 +1280,8 @@ function renderOverlay(){
     if(ui.pyqPrompt){ el.innerHTML=pyqPromptHtml(); return; }
     el.innerHTML=ui.showInstallGuide?installGuideHtml():""; return;
   }
-  var o=ui.onboard, lang=state.settings.lang;
+  var o=ui.onboard;
   el.innerHTML='<div class="overlay"><div class="sheet" role="dialog" aria-label="Quick setup">'
-    +'<div class="lang-switch" role="group" aria-label="Language" style="margin-bottom:14px">'
-    +'<button data-act="lang" data-arg="en" class="'+(lang!=="hi"?"on":"")+'">English</button>'
-    +'<button data-act="lang" data-arg="hi" class="'+(lang==="hi"?"on":"")+'">Hinglish</button></div>'
     +'<h2 style="font-size:22px">Welcome. 3 quick questions.</h2>'
     +'<p class="muted">So the tracker fits you. You can change these anytime in More → Settings.</p>'
     +'<label class="lab">Which class are you in?</label><div class="chips">'
@@ -1246,7 +1372,7 @@ function setVoiceStatus(msg){
 function setMicButton(){
   var btn=document.getElementById("voice-mic-btn");
   if(btn){
-    btn.textContent=ui.voiceListening?"Listening… tap to stop":"Bol kar target add karo · Speak today's target";
+    btn.textContent=ui.voiceListening?"Listening… tap to stop":"Speak today's target";
     btn.className="mic-btn"+(ui.voiceListening?" listening":"");
   }
   var db=document.getElementById("doubt-mic-btn");
@@ -1299,7 +1425,7 @@ function startVoice(target){
   try{
     voiceRecog.start();
     ui.voiceListening=true; setMicButton();
-    setVoiceStatus(ui.voiceTarget==="doubt"?"Listening… speak your doubt.":"Listening… speak now, like “Aaj Electrostatics ke PYQs”.");
+    setVoiceStatus(ui.voiceTarget==="doubt"?"Listening… speak your doubt.":"Listening… speak now, like “Today Electrostatics PYQs”.");
   }catch(e){
     ui.voiceListening=false; setMicButton();
     setVoiceStatus("Voice not working on this browser — type it here instead.");
@@ -1317,14 +1443,12 @@ function voiceHtml(){
   var supported=speechSupported();
   return '<div style="margin-top:16px"><h3 style="margin-top:0">Speak or type your target</h3>'
     +'<button class="mic-btn'+(ui.voiceListening&&ui.voiceTarget==="target"?" listening":"")+'" id="voice-mic-btn" data-act="voice-mic">'
-    +(ui.voiceListening&&ui.voiceTarget==="target"?"Listening… tap to stop":"Bol kar target add karo · Speak today's target")+"</button>"
+    +(ui.voiceListening&&ui.voiceTarget==="target"?"Listening… tap to stop":"Speak today's target")+"</button>"
     +'<div class="chips">'
     +[["NCERT chapter","NCERT chapter: "],["20 PYQs","20 PYQs of "],["Revise notes","Revise notes of "]].map(function(x){
         return '<button class="chip" data-act="voice-chip" data-arg="'+esc(x[1])+'">'+x[0]+"</button>";}).join("")
-    +[["en-IN","English / Hinglish"],["hi-IN","हिंदी"]].map(function(x){
-        return '<button class="chip'+(ui.voiceLang===x[0]?" on":"")+'" data-act="voice-lang" data-arg="'+x[0]+'">'+x[1]+"</button>";}).join("")
     +"</div>"
-    +'<p class="small muted" style="margin:0">Try: \'Aaj Electrostatics ke PYQs\'</p>'
+    +'<p class="small muted" style="margin:0">Try: \'Today Electrostatics PYQs\'</p>'
     +'<p class="small muted" id="voice-status" aria-live="polite">'
     +esc(ui.voiceStatus||(supported?"":"Voice not working on this browser — type your target here instead. Typing always works."))
     +"</p>"
@@ -1463,7 +1587,7 @@ function targetsCardHtml(tasks,restToday){
   var doneCount=slots.filter(function(x){return x.done;}).length;
   var html='<section class="card"><div class="targets-head"><h2>Today\'s targets</h2>'
     +(slots.length?'<span class="pill">'+doneCount+" of "+slots.length+" done</span>":"")+"</div>"
-    +'<p class="muted small" style="margin:4px 0 6px">Chhote target se shuru karo — small target, daily jeet.</p>';
+    +'<p class="muted small" style="margin:4px 0 6px">Start with a small target — small target, daily win.</p>';
   for(var i=0;i<4;i++){
     var x=slots[i];
     if(x){
@@ -1607,29 +1731,35 @@ function viewToday(){
 
 /* ---------- Chapters ---------- */
 function statusBtn(c){
-  var p=peek(c.id), st=p?p.status:"not_started";
-  if(st==="done") return '<button class="status-btn done" data-act="ch-status" data-arg="'+c.id+'">Done ✓</button>';
-  if(st==="in_progress") return '<button class="status-btn doing" data-act="ch-status" data-arg="'+c.id+'">Mark done</button>';
+  var n=goalCount(c.id), g=goalsOf(c.id), p=peek(c.id);
+  if(n===3) return '<button class="status-btn done" data-act="ch-status" data-arg="'+c.id+'">Done ✓</button>';
+  if(g.chapter) return '<button class="status-btn doing" data-act="ch-status" data-arg="'+c.id+'">Chapter done ✓</button>';
+  if(p&&p.status==="in_progress") return '<button class="status-btn doing" data-act="ch-status" data-arg="'+c.id+'">Mark chapter done</button>';
   return '<button class="status-btn" data-act="ch-status" data-arg="'+c.id+'">Start</button>';
 }
 function chapterHint(c){
   var p=peek(c.id); if(!p) return "";
-  if(p.status==="done"&&p.nextRevision){
+  if(goalsOf(c.id).chapter&&p.nextRevision){
     var d=diffDays(todayStr(),p.nextRevision);
     if(d<=0) return ' · <span class="pill warn">Revise today</span>';
     if(d===1) return ' · <span class="pill">Revise tomorrow</span>';
     return ' · <span class="pill">Revise '+fmtDate(p.nextRevision)+"</span>";
   }
+  var n=goalCount(c.id);
+  if(n>0&&n<3) return ' · <span class="pill warn">'+n+'/3 goals</span>';
   if(p.status==="in_progress") return ' · <span class="pill warn">Doing</span>';
   if(p.mastery==="weak") return ' · <span class="pill warn">Weak</span>';
   return "";
 }
 function chapterRow(c,showSubject){
-  var p0=peek(c.id), isDone=!!(p0&&p0.status==="done"), doing=!!(p0&&p0.status==="in_progress");
-  var html='<div class="ch-row'+(isDone?" is-done":"")+'"><button class="ch-name" data-act="ch-expand" data-arg="'+c.id+'">'+esc(c.name)
+  var n=goalCount(c.id), isDone=(n===3);
+  var html='<div class="ch-row'+(isDone?" is-done":(n>0?" is-partial":""))+'">'
+    +'<div class="chapter-head"><button class="ch-name" data-act="ch-expand" data-arg="'+c.id+'">'+esc(c.name)
     +'<span class="tag">'+(showSubject?subjLabel(c.subject)+" · ":"")+"Class "+esc(c.cls)+"</span>"+chapterHint(c)
     +(peek(c.id)&&peek(c.id).note?'<div class="small muted">'+esc(peek(c.id).note)+"</div>":"")
-    +"</button>"+pyqColumn(c)+'<div class="si-right"><span class="state-tag'+(isDone?" done":"")+'">'+(isDone?"Done":doing?"Doing":"Left")+"</span>"+statusBtn(c)+"</div></div>";
+    +"</button>"+stateTagHtml(c.id)+"</div>"
+    +goalRowHtml(c)
+    +'<div class="chapter-foot"><span class="foot-note">Short PYQ session:</span><span style="display:flex;gap:8px;flex-wrap:wrap">'+pyqColumn(c)+statusBtn(c)+"</span></div></div>";
   if(ui.expanded===c.id) html+=chapterDetails(c);
   return html;
 }
@@ -1643,7 +1773,7 @@ function chapterDetails(c){
     +[["weak","Low"],["average","Medium"],["strong","High"]].map(function(x){
         return '<button class="chip'+(p.mastery===x[0]?" on":"")+'" data-act="ch-mastery" data-arg="'+c.id+'" data-val="'+x[0]+'">'+x[1]+"</button>";}).join("")+"</div>";
   html+='<div class="chips">'
-    +'<button class="chip'+(p.ncert?" on":"")+'" data-act="ch-toggle" data-arg="'+c.id+'" data-val="ncert">NCERT read '+(p.ncert?"✓":"")+"</button>"
+    +'<button class="chip'+(goalsOf(c.id).ncert?" on":"")+'" data-act="ch-toggle" data-arg="'+c.id+'" data-val="ncert">NCERT read '+(goalsOf(c.id).ncert?"✓":"")+"</button>"
     +'<button class="chip'+(p.notes?" on":"")+'" data-act="ch-toggle" data-arg="'+c.id+'" data-val="notes">Notes / formulas '+(p.notes?"✓":"")+"</button></div>";
   html+='<label class="lab">My one-line note</label>'
     +'<input type="text" value="'+esc(p.note||"")+'" placeholder="e.g. Diagram of nephron — revise" data-change="ch-note" data-arg="'+c.id+'">';
@@ -1691,13 +1821,14 @@ function simpleChecklistHtml(){
       +'<button class="btn secondary" data-act="unit-clear">Show all chapters</button></section>';
   }
   var totalLeft=CHAPTERS.length-totalDone;
+  var totalGoals=stats.reduce(function(a,s){return a+s.goals;},0);
   html+='<section class="card si-stats"><div class="si-stat-row">'
     +'<div class="si-stat"><span class="si-stat-num">'+totalDone+'<span class="si-stat-of">/'+CHAPTERS.length+'</span></span><span class="si-stat-lab">Chapters done</span></div>'
     +'<div class="si-stat"><span class="si-stat-num amber">'+totalLeft+'</span><span class="si-stat-lab">Left</span></div>'
     +'<div class="si-stat"><span class="si-stat-num green">'+pct+'%</span><span class="si-stat-lab">Complete</span></div>'
     +"</div>"
     +'<div class="bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Chapters done"><i style="width:'+pct+'%"></i></div>'
-    +'<p class="muted small" style="margin:10px 0 0">'+esc(t("tickHint"))+"</p>"
+    +'<p class="muted small" style="margin:10px 0 0">'+esc(t("tickHint"))+"<br><b>"+totalGoals+" of "+(CHAPTERS.length*3)+" goal circles ticked</b></p>"
     +"</section>";
   html+='<section class="card si-controls">'
     +'<div class="segmented" role="group" aria-label="Filter chapters">'
@@ -1719,7 +1850,7 @@ function simpleChecklistHtml(){
       .filter(function(c){
         if(c.subject!==s.id) return false;
         if(ui.unitFilter&&ui.unitFilter.ids.indexOf(c.id)<0) return false;
-        var p=peek(c.id), isDone=!!(p&&p.status==="done");
+        var isDone=isFullyDone(c.id);
         if(ui.simpleFilter==="done"&&!isDone) return false;
         if(ui.simpleFilter==="remaining"&&isDone) return false;
         if(q){
@@ -1740,23 +1871,24 @@ function simpleChecklistHtml(){
       +'<span class="si-subject-meta">45 questions · 180 marks · '+st.pct+"% complete</span></span>"
       +'<span class="si-chevron" aria-hidden="true">'+(collapsed?"›":"▾")+"</span></button>"
       +'<div class="si-subject-counts"><span class="green">'+st.done+" completed</span>"
+      +(st.doing?'<span style="color:var(--sky)">'+st.doing+" in progress</span>":"")
       +'<span class="amber">'+(st.total-st.done)+" left</span></div>"
       +'<div class="bar"><i style="width:'+st.pct+'%"></i></div>';
     if(!collapsed) rows.forEach(function(c){
-      var p=peek(c.id), isDone=!!(p&&p.status==="done"), doing=!!(p&&p.status==="in_progress");
+      var n=goalCount(c.id), isDone=(n===3);
       var cu=chapterUnit[c.id];
-      html+='<div class="simple-row'+(isDone?" is-done":"")+'">'
-        +'<button class="simple-tick'+(isDone?" done":"")+'" data-act="simple-tick" data-arg="'+c.id+'" aria-pressed="'+isDone+'" aria-label="'+(isDone?"Untick ":"Tick ")+esc(c.name)+(isDone?" (done)":" complete")+'">'+(isDone?"✓":"")+"</button>"
-        +'<div class="grow"><div class="simple-name"><span class="si-num">'+order[c.id]+".</span> "+esc(c.name)+"</div>"
+      html+='<div class="simple-row'+(isDone?" is-done":(n>0?" is-partial":""))+'">'
+        +'<div class="chapter-head"><div class="grow"><div class="simple-name"><span class="si-num">'+order[c.id]+".</span> "+esc(c.name)+"</div>"
         +'<div class="small muted">Class '+esc(c.cls)+(cu?" · Unit "+cu.unit+": "+esc(cu.name):"")+"</div></div>"
-        +'<div class="si-right"><span class="state-tag'+(isDone?" done":"")+'">'+(isDone?"Done":doing?"Doing":"Left")+"</span>"
-        +pyqColumn(c)+"</div></div>";
+        +stateTagHtml(c.id)+"</div>"
+        +goalRowHtml(c)
+        +'<div class="chapter-foot"><span class="foot-note">Short PYQ session:</span>'+pyqColumn(c)+"</div></div>";
     });
     html+="</section>";
   });
   if(!shown){
     html+='<section class="card"><div class="empty">'+(q?"No chapter matches that search. Check the spelling."
-      :ui.simpleFilter==="done"?"Nothing ticked yet. Tick your first chapter ✓"
+      :ui.simpleFilter==="done"?"No chapter fully done yet — tick all 3 goal circles of a chapter ✓"
       :"All done here. Nothing remaining in this list.")+"</div></section>";
   }
   return html;
@@ -1778,7 +1910,7 @@ function viewChapters(){
     +nextFive().map(function(c){return chapterRow(c,true);}).join("")
     +"</section>";
   html+='<section class="card"><h2>All 83 chapters</h2>'
-    +'<p class="muted small" style="margin-top:0">Tap Start, then Mark done. Revision dates set themselves ('+state.settings.intervals.join("-")+' days). Tap a chapter name for details.</p>'
+    +'<p class="muted small" style="margin-top:0">Each chapter has 3 goal circles: Chapter done, NCERT read, Quick PYQ — tick any one or two, all 3 means fully done. Revision dates set themselves ('+state.settings.intervals.join("-")+' days). Tap a chapter name for details.</p>'
     +'<input type="text" id="ch-search" placeholder="Search a chapter…" value="'+esc(ui.search)+'" data-input="search" aria-label="Search a chapter">'
     +'<div class="chips">'
     +[["next","Next 5"],["all","All"],["physics","Physics"],["chemistry","Chemistry"],["biology","Biology"],["botany","Botany"],["zoology","Zoology"]]
@@ -1893,7 +2025,7 @@ function viewTests(){
   var html="";
   if(ui.draft) return viewTestForm();
   if(ui.fixMockId) html+=fixCardHtml();
-  html+='<section class="card"><h2>Tests</h2>'
+  html+='<section class="card"><h2>Full length chapter test</h2>'
     +'<p class="muted small" style="margin-top:0">NEET pattern: 180 questions, 720 marks, +4 for correct, −1 for wrong. Add a score in 30 seconds.</p>'
     +'<button class="btn" data-act="test-new">+ Add test score</button>'
     +'<button class="btn secondary" data-act="goto" data-arg="errors" style="margin-top:10px">Error notebook</button></section>';
@@ -1980,7 +2112,7 @@ function viewTestForm(){
 
 /* ---------- Official syllabus (loaded only when opened) ---------- */
 function unitProgress(ids){
-  var done=ids.filter(function(id){var p=peek(id);return p&&p.status==="done";}).length;
+  var done=ids.filter(function(id){return isFullyDone(id);}).length;
   return {done:done,total:ids.length};
 }
 function viewSyllabus(){
@@ -2009,7 +2141,8 @@ function viewSyllabus(){
         html+='<div class="unit-chapters"><div class="small muted" style="margin-bottom:6px">NCERT chapters in this unit:</div>'
           +u[2].map(function(id){
               var c=chapterById[id], p=peek(id);
-              var st=p&&p.status==="done"?"Done ✓":p&&p.status==="in_progress"?"Doing":"Not started";
+              var gn=goalCount(id);
+              var st=gn===3?"Done ✓ 3/3":gn>0?gn+"/3 goals":(p&&p.status==="in_progress"?"Doing":"Not started");
               return '<div class="week-day"><span>'+esc(c.name)+' <span class="tag">'+subjLabel(c.subject)+" · Class "+esc(c.cls)+'</span></span><span class="muted">'+st+"</span></div>";
             }).join("")
           +'<div style="height:10px"></div><button class="btn secondary" data-act="unit-open" data-arg="'+key+'">See these chapters in tracker →</button></div>';
@@ -2037,17 +2170,13 @@ function viewMore(){
   }).join("");
   if(shareEligible()){
     html+='<section class="card"><h2>Share</h2>'
-      +'<p class="muted small" style="margin-top:0">Share your week card — study days and revisions, never scores or ranks. Or send the tracker link to a friend.</p>'
-      +'<div class="btn-row"><button class="btn" data-act="weekly-card">Share my week card</button>'
-      +'<button class="btn secondary" data-act="share">Share tracker link</button></div></section>';
+      +'<p class="muted small" style="margin-top:0">Share your week card — study days and revisions, never scores or ranks.</p>'
+      +'<button class="btn" data-act="weekly-card">Share my week card</button></section>';
   }
-  html+='<section class="card"><h2>Look &amp; language</h2>'
+  html+='<section class="card"><h2>Look</h2>'
     +'<label class="lab" style="margin-top:0">Theme</label><div class="chips">'
     +[["auto","Phone setting"],["light","Light"],["dark","Dark"]].map(function(x){
         return '<button class="chip'+(state.settings.theme===x[0]?" on":"")+'" data-act="theme" data-arg="'+x[0]+'">'+x[1]+"</button>";}).join("")
-    +'</div><label class="lab">Labels</label><div class="chips">'
-    +[["en","English"],["hi","Hinglish"]].map(function(x){
-        return '<button class="chip'+(state.settings.lang===x[0]?" on":"")+'" data-act="lang" data-arg="'+x[0]+'">'+x[1]+"</button>";}).join("")
     +'</div><button class="btn secondary" data-act="install-open">Add to Home Screen — how</button>'
     +'<p class="small muted">Name and icon update automatically about once a day when you open the app (Android Chrome checks daily; it can lag a day).</p></section>';
   html+='<section class="card"><h2>About</h2>'
@@ -2269,7 +2398,7 @@ function importJSON(text){
     var keepVisits=state.settings.visits;
     state=migrate(parsed); state.onboarded=true;
     if(state.settings.visits<keepVisits) state.settings.visits=keepVisits;
-    save(); ui.tab="today"; ui.showComeback=false; render();
+    save(); ui.tab="chapters"; ui.showComeback=false; render();
     toast("Backup restored — welcome back.");
   }catch(e){ toast("That backup could not be read. Check the file and try again."); }
 }
@@ -2304,13 +2433,6 @@ function copyText(text,okMsg){
     catch(e){ toast("Copy this link: "+text); }
     ta.remove();
   }
-}
-function shareTracker(){
-  var url=window.location.href;
-  var text="Neet 2027 Tracker — chapters, revision, tests and error notebook in one calm page. Your progress saves on your phone.";
-  if(navigator.share){
-    navigator.share({title:"Neet 2027 Tracker",text:text,url:url}).catch(function(){});
-  } else copyText(url,"Link copied — paste it on Telegram or WhatsApp");
 }
 function weeklyStats(){
   var tt=todayStr(), from=addDays(tt,-6), set=studyDaySet(), days=0;
@@ -2347,15 +2469,6 @@ function weeklyCardBlob(callback){
   });
   ctx.font="600 40px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
   ctx.fillText("One calm step at a time.",120,1130);
-  ctx.font="500 30px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
-  var url=window.location.href.split("#")[0];
-  var words=url.split("/"), line1="", line2="";
-  words.forEach(function(w){
-    if((line1+"/"+w).length<52) line1=line1?line1+"/"+w:w;
-    else line2=line2?line2+"/"+w:w;
-  });
-  ctx.fillText(line1,120,1200);
-  if(line2) ctx.fillText(line2,120,1245);
   if(c.toBlob) c.toBlob(callback,"image/png");
   else callback(null);
 }
@@ -2378,7 +2491,6 @@ function downloadCalendarReminder(){
   var parts=time.split(":"), hh=String(num(parts[0])).padStart(2,"0"), mm=String(num(parts[1])).padStart(2,"0");
   var d=todayStr().replace(/-/g,"");
   var stamp=new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z";
-  var url=window.location.href.split("#")[0];
   var ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//neet2027tracker//EN","BEGIN:VEVENT",
     "UID:neet-tracker-daily-"+d+"@neet-tracker",
     "DTSTAMP:"+stamp,
@@ -2386,7 +2498,7 @@ function downloadCalendarReminder(){
     "DURATION:PT10M",
     "RRULE:FREQ=DAILY",
     "SUMMARY:NEET: 10-minute check",
-    "DESCRIPTION:Open Neet 2027 Tracker, tick today's target, revise one chapter. "+url,
+    "DESCRIPTION:Open Neet 2027 Tracker, tick today's target, revise one chapter.",
     "BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:NEET: 10-minute check","END:VALARM",
     "END:VEVENT","END:VCALENDAR"].join("\r\n");
   downloadBlob(new Blob([ics],{type:"text/calendar"}),"neet-daily-reminder.ics");
@@ -2418,9 +2530,6 @@ function viewSettings(){
     +'<label class="lab">Theme</label><div class="chips">'
     +[["auto","Phone setting"],["light","Light"],["dark","Dark"]].map(function(x){
         return '<button class="chip'+(s.theme===x[0]?" on":"")+'" data-act="theme" data-arg="'+x[0]+'">'+x[1]+"</button>";}).join("")+"</div>"
-    +'<label class="lab">Labels</label><div class="chips">'
-    +[["en","English"],["hi","Hinglish"]].map(function(x){
-        return '<button class="chip'+(s.lang===x[0]?" on":"")+'" data-act="lang" data-arg="'+x[0]+'">'+x[1]+"</button>";}).join("")+"</div>"
     +'<label class="lab">Last-days mode</label>'
     +'<button class="chip'+(s.lastDaysMode?" on":"")+'" data-act="last-days">'+(s.lastDaysMode?"On ✓":"Off")+"</button>"
     +"</section>";
@@ -2464,7 +2573,7 @@ function startSuggestion(){
     tag:subjLabel(sug.subject)+(sug.kind==="revision"?" · Revision":"")});
   if(sug.chapterId){
     var p=prog(sug.chapterId);
-    if(p.status==="not_started") p.status="in_progress";
+    if(p.status==="not_started"){ p.started=true; syncGoals(sug.chapterId); }
   }
   markActive(); save(); render();
   startTimer(sug.subject);
@@ -2492,8 +2601,8 @@ function pyqPromptHtml(){
   var body;
   if(set){
     var a=pyqAttempt(c.id);
-    body='<h2 style="font-size:22px">Chapter complete! 🎉</h2>'
-      +'<p><b>'+esc(c.name)+'</b> done. Ab 9 quick PYQs?</p>'
+    body='<h2 style="font-size:22px">'+(isFullyDone(c.id)?"Chapter fully complete! 🎉 3/3":"Chapter done ✓ "+goalCount(c.id)+"/3 goals")+"</h2>"
+      +'<p><b>'+esc(c.name)+'</b> — Chapter done ticked. Now 9 quick PYQs?</p>'
       +'<p class="muted">Real NEET previous-year questions, tagged by year. '
       +'9 questions, <b>9 minutes</b> — real NEET pace (1 minute per question). '
       +'Marking: +4 correct, −1 wrong, 0 skipped. Answers at the end, like a computer-based test.</p>'
@@ -2501,8 +2610,8 @@ function pyqPromptHtml(){
       +'<div class="btn-row"><button class="btn" data-act="pyq-start" data-arg="'+c.id+'">Start 9 PYQs</button>'
       +'<button class="btn secondary" data-act="pyq-later">Later</button></div>';
   } else {
-    body='<h2 style="font-size:22px">Chapter complete! 🎉</h2>'
-      +'<p><b>'+esc(c.name)+'</b> done.</p>'
+    body='<h2 style="font-size:22px">'+(isFullyDone(c.id)?"Chapter fully complete! 🎉 3/3":"Chapter done ✓ "+goalCount(c.id)+"/3 goals")+"</h2>"
+      +'<p><b>'+esc(c.name)+'</b> — Chapter done ticked.</p>'
       +'<p class="note">Verified PYQs for this chapter are being added. '
       +'We only add genuine, tagged NEET questions — no practice questions labelled as PYQ.</p>'
       +'<button class="btn" data-act="pyq-later">Okay</button>';
@@ -2575,6 +2684,8 @@ function pyqSubmit(){
   var p=prog(t.chapterId);
   p.pyqA=(p.pyqA||0)+correct+wrong;
   p.pyqC=(p.pyqC||0)+correct;
+  /* finishing the 9-PYQ session ticks the Quick PYQ goal circle */
+  var g=goalsOf(t.chapterId); g.pyq=true; p.goals=g; syncGoals(t.chapterId);
   markActive(); save();
   render();
 }
@@ -2702,11 +2813,8 @@ document.addEventListener("click",function(ev){
   }
   else if(act==="tab"){ ui.tab=arg; window.scrollTo(0,0); render(); }
   else if(act==="goto"){ ui.tab=arg; window.scrollTo(0,0); render(); }
-  else if(act==="lang"){ state.settings.lang=arg; save(); render(); }
   else if(act==="theme"){ state.settings.theme=arg; save(); render(); }
-  else if(act==="share"){ shareTracker(); }
   else if(act==="weekly-card"){ shareWeeklyCard(); }
-  else if(act==="copy-link"){ copyText(window.location.href,"Link copied — paste it in Chrome."); }
   else if(act==="inapp-continue"){ state.settings.inAppDismissed=true; save(); render(); }
   else if(act==="backup-share"){ saveBackup(); }
   else if(act==="calendar-add"){ downloadCalendarReminder(); }
@@ -2799,20 +2907,19 @@ document.addEventListener("click",function(ev){
   else if(act==="simple-subject"){ ui.simpleSubject=arg; render(); }
   else if(act==="simple-filter"){ ui.simpleFilter=arg; render(); }
   else if(act==="simple-collapse"){ ui.simpleCollapsed[arg]=!ui.simpleCollapsed[arg]; render(); }
-  else if(act==="simple-tick"){
-    var sp0=peek(arg), wasDone=!!(sp0&&sp0.status==="done");
+  else if(act==="goal-tick"){
+    var goalId=val, wasOn=!!goalsOf(arg)[goalId];
     var chName=chapterById[arg]?chapterById[arg].name:"Chapter";
-    withUndo(wasDone?chName+" unticked — back to not started.":chName+" done ✓ Revision date set.",function(){
-      var p=prog(arg);
-      if(wasDone){
-        p.status="not_started"; p.completedAt=null; p.nextRevision=null; p.revStage=0;
-      } else {
-        p.status="done"; p.completedAt=todayStr(); p.revStage=0;
-        p.nextRevision=addDays(todayStr(),state.settings.intervals[0]||1);
-        markActive();
-      }
-    });
-    if(!wasDone){ ui.pyqPrompt=arg; document.getElementById("toast").innerHTML=""; renderOverlay(); }
+    var goalLabel=(GOALS.filter(function(x){return x.id===goalId;})[0]||{}).label||goalId;
+    var afterCount=goalCount(arg)+(wasOn?-1:1);
+    var label=wasOn
+      ? goalLabel+" unticked — "+chName+" is now "+afterCount+"/3."
+      : (afterCount===3
+          ? chName+" fully complete ✓ 3/3 goals done."
+          : goalLabel+" done ✓ "+chName+" is now "+afterCount+"/3."
+            +(goalId==="chapter"?" Revision date set.":""));
+    withUndo(label,function(){ setGoal(arg,goalId,!wasOn); });
+    if(!wasOn&&goalId==="chapter"){ ui.pyqPrompt=arg; document.getElementById("toast").innerHTML=""; renderOverlay(); }
   }
   else if(act==="syllabus-subject"){ ui.syllabusSubject=arg; ui.unitExpanded=null; render(); }
   else if(act==="unit-expand"){ ui.unitExpanded=(ui.unitExpanded===arg?null:arg); render(); }
@@ -2828,19 +2935,20 @@ document.addEventListener("click",function(ev){
   }
   else if(act==="ch-expand"){ ui.expanded=(ui.expanded===arg?null:arg); render(); }
   else if(act==="ch-status"){
-    var p0=peek(arg), st0=p0?p0.status:"not_started";
-    var label=st0==="not_started"?"Started — you've got this."
-      :st0==="in_progress"?"Chapter done ✓ Revision date set.":"Back to Doing.";
+    var g0=goalsOf(arg), p0=peek(arg);
+    var started0=!!(p0&&p0.status==="in_progress");
+    var tickingChapter=!g0.chapter&&started0;
+    var label=g0.chapter?"Chapter done unticked — "+goalCount(arg)-1+"/3 goals."
+      :started0?"Chapter done ✓ Revision date set."
+      :"Started — you've got this.";
+    if(g0.chapter) label="Chapter done unticked — now "+(goalCount(arg)-1)+"/3 goals.";
     withUndo(label,function(){
       var p=prog(arg);
-      if(p.status==="not_started"){ p.status="in_progress"; }
-      else if(p.status==="in_progress"){
-        p.status="done"; p.completedAt=todayStr(); p.revStage=0;
-        p.nextRevision=addDays(todayStr(),state.settings.intervals[0]||1);
-        markActive();
-      } else { p.status="in_progress"; p.nextRevision=null; }
+      if(g0.chapter){ setGoal(arg,"chapter",false); }
+      else if(started0){ setGoal(arg,"chapter",true); }
+      else { p.started=true; syncGoals(arg); markActive(); }
     });
-    if(st0==="in_progress"){ ui.pyqPrompt=arg; document.getElementById("toast").innerHTML=""; renderOverlay(); }
+    if(tickingChapter){ ui.pyqPrompt=arg; document.getElementById("toast").innerHTML=""; renderOverlay(); }
   }
   else if(act==="pyq-soon"){
     toast("Verified PYQs for this chapter are being added — genuine tagged NEET questions only.");
@@ -2879,7 +2987,7 @@ document.addEventListener("click",function(ev){
   else if(act==="pyq-exit"||act==="pyq-close"){ pyqClose(); }
   else if(act==="pyq-add-error"){ pyqAddError(num(arg)); }
   else if(act==="ch-mastery"){ prog(arg).mastery=(prog(arg).mastery===val?"":val); save(); render(); }
-  else if(act==="ch-toggle"){ var pp=prog(arg); pp[val]=!pp[val]; save(); render(); }
+  else if(act==="ch-toggle"){ if(val==="ncert"){ setGoal(arg,"ncert",!goalsOf(arg).ncert); } else { var pp=prog(arg); pp[val]=!pp[val]; } save(); render(); }
   else if(act==="revise-done"){
     withUndo("Revised ✓ Next date set.",function(){ markRevised(arg); });
   }
@@ -3044,7 +3152,6 @@ document.addEventListener("click",function(ev){
     });
   }
   else if(act==="voice-mic"){ startVoice("target"); }
-  else if(act==="voice-lang"){ ui.voiceLang=arg; render(); }
   else if(act==="voice-chip"){
     ui.voiceText=arg; ui.voiceHeard="";
     render();
@@ -3082,11 +3189,11 @@ document.addEventListener("click",function(ev){
   else if(act==="reset-ask"){ ui.confirmReset=true; render(); }
   else if(act==="reset-no"){ ui.confirmReset=false; render(); }
   else if(act==="reset-yes"){
-    var keepLang=state.settings.lang, keepTheme=state.settings.theme;
+    var keepTheme=state.settings.theme;
     state=defaultState();
-    state.settings.lang=keepLang; state.settings.theme=keepTheme;
+    state.settings.theme=keepTheme;
     state.settings.visits=1; state.settings.firstVisitDate=todayStr(); state.settings.lastVisitDate=todayStr();
-    ui.confirmReset=false; ui.tab="today"; ui.swapIdx=0; ui.doneMessage=false;
+    ui.confirmReset=false; ui.tab="chapters"; ui.swapIdx=0; ui.doneMessage=false;
     save(); render();
     toast("Fresh start. One chapter at a time.");
   }
