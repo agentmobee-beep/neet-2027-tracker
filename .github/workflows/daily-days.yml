@@ -19,6 +19,6 @@ jobs:
         run: |
           git config user.name "neet2027tracker-bot"
           git config user.email "actions@github.com"
-          git add manifest.webmanifest icon-192.png icon-512.png
+          git add manifest.webmanifest icon-192.png icon-512.png icon-192-premium.png icon-512-premium.png
           git diff --cached --quiet || git commit -m "Daily update: days left to NEET"
           git push
