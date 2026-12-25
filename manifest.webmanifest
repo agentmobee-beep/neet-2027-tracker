@@ -1,0 +1,31 @@
+{
+  "name": "128 days to NEET",
+  "short_name": "128d to NEET",
+  "description": "neet2027tracker - syllabus, revision, tests, voice targets and 9-PYQ chapter tests for NEET UG students. Exam date expected 2 May 2027, not yet announced by NTA.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
