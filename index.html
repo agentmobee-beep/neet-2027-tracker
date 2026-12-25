@@ -391,6 +391,26 @@ nav.tabs button{min-height:56px}
 .pyq-prompt h2{font-size:18px;margin:0 0 2px}
 .pyq-prompt p{margin:2px 0 10px}
 .pyq-prompt .btn{min-height:48px;padding:11px 14px}
+
+/* Header countdown (top-right, beside title) + two-line subject chips */
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;row-gap:2px;margin:2px 0 12px}
+.hello{display:contents}
+.hello b{grid-column:1;grid-row:1;font-size:20px;line-height:1.2;min-width:0}
+#top-sub{grid-column:1/-1;grid-row:2;font-size:14px;color:var(--dim)}
+.top-actions{grid-column:2;grid-row:1}
+.top-timer{background:linear-gradient(135deg,#16233C,#101B30);border:1px solid rgba(245,166,35,.45);border-radius:14px;padding:6px 12px 7px;text-align:center;line-height:1.15;box-shadow:0 10px 24px -16px rgba(0,0,0,.8)}
+.top-timer .tc-days{font-family:var(--serif);font-size:24px;font-weight:600;color:var(--gold)}
+.top-timer .tc-word{font-size:12px;font-weight:700;color:var(--dim)}
+.top-timer .tc-line2{font-size:13px;font-weight:700;color:var(--text);white-space:nowrap;margin-top:1px}
+.top-timer .tc-line2 .tc-word{font-size:11px}
+.top-timer .tc-sec{font-size:9px;font-weight:700;color:var(--gold)}
+.simple-subj{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.simple-subj .chip{flex:1 1 30%;min-width:0;padding:7px 6px;min-height:48px;font-size:13px;line-height:1.25;text-align:center}
+.simple-subj .chip:nth-child(4),.simple-subj .chip:nth-child(5){flex-basis:45%}
+.simple-subj .chip b{display:block;font-size:13px}
+.simple-subj .chip span{display:block;font-size:11.5px;margin:1px 0 0;white-space:nowrap}
+@media(max-width:480px){.hello b{font-size:19px}.top-timer{padding:5px 10px 6px}.top-timer .tc-days{font-size:22px}}
+@media(max-width:360px){.simple-subj .chip b{font-size:12px}.hello b{font-size:18px}}
 </style>
 </head>
 <body>
@@ -794,19 +814,26 @@ function countdownHtml(){
     +"</div>"
     +'<div class="small muted">'+esc(t("oneStep"))+"</div></section>";
 }
+function topTimerHtml(){
+  var p=countdownParts();
+  if(!p) return "";
+  if(p.past) return '<div class="top-timer" aria-label="Exam time"><span class="tc-days" style="font-size:16px">All the best</span></div>';
+  return '<div class="top-timer" aria-label="Time left for NEET: '+p.days+' days, '+p.hours+' hours, '+p.minutes+' minutes">'
+    +'<div><span class="tc-days" id="tc-d">'+p.days+'</span> <span class="tc-word">days</span></div>'
+    +'<div class="tc-line2"><span id="tc-h">'+pad2(p.hours)+'</span> <span class="tc-word">hrs</span> · '
+    +'<span id="tc-m">'+pad2(p.minutes)+'</span> <span class="tc-word">min</span> '
+    +'<span class="tc-sec" id="tc-s" aria-hidden="true">'+pad2(p.seconds)+'s</span></div></div>';
+}
 var countdownInterval=null;
 function tickCountdown(){
   if(document.hidden) return;
-  var sEl=document.getElementById("cd-s");
-  if(!sEl){ /* not on Today — stop until render() restarts it */
-    if(countdownInterval){ clearInterval(countdownInterval); countdownInterval=null; }
-    return;
-  }
   var p=countdownParts(); if(!p||p.past) return;
   var vals={d:String(p.days),h:pad2(p.hours),m:pad2(p.minutes),s:pad2(p.seconds)+"s"};
-  ["d","h","m","s"].forEach(function(k){
-    var el=document.getElementById("cd-"+k);
-    if(el&&el.textContent!==vals[k]) el.textContent=vals[k];
+  ["cd-","tc-"].forEach(function(prefix){
+    ["d","h","m","s"].forEach(function(k){
+      var el=document.getElementById(prefix+k);
+      if(el&&el.textContent!==vals[k]) el.textContent=vals[k];
+    });
   });
 }
 function ensureCountdown(){
@@ -1221,7 +1248,7 @@ function applyThemeLang(){
   else document.documentElement.removeAttribute("data-theme");
   document.getElementById("hello-title").textContent=t("hello");
   document.getElementById("top-sub").textContent=t("sub");
-  document.getElementById("top-actions").innerHTML="";
+  document.getElementById("top-actions").innerHTML=topTimerHtml();
 }
 function isInAppBrowser(){
   var ua=navigator.userAgent||"";
@@ -1761,14 +1788,12 @@ function simpleChecklistHtml(){
       +'<button class="btn secondary" data-act="unit-clear">Show all chapters</button></section>';
   }
   var totalLeft=CHAPTERS.length-totalDone;
-  var totalGoals=stats.reduce(function(a,s){return a+s.goals;},0);
   html+='<section class="card si-stats"><div class="si-stat-row">'
     +'<div class="si-stat"><span class="si-stat-num">'+totalDone+'<span class="si-stat-of">/'+CHAPTERS.length+'</span></span><span class="si-stat-lab">Chapters done</span></div>'
     +'<div class="si-stat"><span class="si-stat-num amber">'+totalLeft+'</span><span class="si-stat-lab">Left</span></div>'
     +'<div class="si-stat"><span class="si-stat-num green">'+pct+'%</span><span class="si-stat-lab">Complete</span></div>'
     +"</div>"
     +'<div class="bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100" aria-label="Chapters done"><i style="width:'+pct+'%"></i></div>'
-    +'<p class="muted small" style="margin:10px 0 0">'+esc(t("tickHint"))+"<br><b>"+totalGoals+" of "+(CHAPTERS.length*3)+" goal circles ticked</b></p>"
     +"</section>";
   html+='<section class="card si-controls">'
     +'<div class="segmented" role="group" aria-label="Filter chapters">'
