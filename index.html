@@ -10,9 +10,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Neet 2027 Tracker">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" sizes="512x512" href="icon-512.png">
+<link rel="manifest" href="manifest.webmanifest?v=premium2">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192-premium.png">
+<link rel="apple-touch-icon" sizes="512x512" href="icon-512-premium.png">
 <title>Neet 2027 Tracker</title>
 <style>
 :root{color-scheme:light;--bg:#f6f1e6;--surface:#fffdf7;--surface2:#f0e8d7;--text:#131e33;--dim:#5c6879;--border:#e4dac4;--accent:#0e7569;--on-accent:#fff;--accent-soft:#e3efeb;--gold:#b98a1f;--gold-bright:#f5c542;--warn:#8a6414;--warn-soft:#f7ecd2;--soft-danger:#9c5a3c;--phy:#44648f;--chem:#96692f;--bot:#527a51;--zoo:#8a5572;--radius:20px;--shadow:0 1px 2px rgba(19,30,51,.05),0 16px 36px -20px rgba(19,30,51,.22);--serif:"Iowan Old Style",Palatino,Georgia,"Times New Roman",serif}
@@ -1003,8 +1003,8 @@ function fixThree(){
 }
 
 /* ---------- home-screen icon + midnight rollover ----------
-   Primary: the real hosted manifest.webmanifest (same folder),
-   whose name/short_name and icon-192.png / icon-512.png are
+   Primary: the real hosted manifest.webmanifest?v=premium2 (same folder),
+   whose name/short_name and icon-192-premium.png / icon-512-premium.png are
    regenerated daily on the server. Chrome on Android re-checks
    an installed app's manifest about once a day on launch and
    updates the home-screen name/icon (applies after the app is
@@ -1102,7 +1102,7 @@ function setLink(rel,href,sizes){
 }
 function setHostedManifestLink(){
   var el=document.querySelector('link[rel="manifest"]');
-  if(el&&el.getAttribute("href")!=="manifest.webmanifest") el.setAttribute("href","manifest.webmanifest");
+  if(el&&el.getAttribute("href")!=="manifest.webmanifest?v=premium2") el.setAttribute("href","manifest.webmanifest?v=premium2");
   if(hsCache.manifestUrl){ try{ URL.revokeObjectURL(hsCache.manifestUrl); }catch(e){} hsCache.manifestUrl=""; }
 }
 function applyFallbackManifest(days){
@@ -1134,7 +1134,7 @@ function checkHostedManifest(){
     hsManifestMode="fallback"; applyFallbackManifest(daysLeft()); return;
   }
   hsManifestChecking=true;
-  fetch("manifest.webmanifest",{cache:"no-store"}).then(function(res){
+  fetch("manifest.webmanifest?v=premium2",{cache:"no-store"}).then(function(res){
     if(!res.ok) throw new Error("manifest missing");
     return res.text();
   }).then(function(text){
@@ -1171,7 +1171,7 @@ function updateHomeScreen(force){
   if(hsCache.icon512) setLink("apple-touch-icon",hsCache.icon512,"512x512");
   if(hsManifestMode==="fallback") applyFallbackManifest(days);
   else if(hsManifestMode==="checking") checkHostedManifest();
-  /* hosted: leave the real manifest.webmanifest link untouched so
+  /* hosted: leave the real manifest.webmanifest?v=premium2 link untouched so
      Chrome's daily check can update the home-screen name/icon. */
 }
 function runDayChecks(){
@@ -3209,7 +3209,7 @@ document.addEventListener("keydown",function(ev){
      the app itself makes no network calls and keeps data on-phone. */
   if("serviceWorker" in navigator){
     try{
-      navigator.serviceWorker.register("data:application/javascript;base64,LyogbmVldDIwMjd0cmFja2VyIG9mZmxpbmUgY2FjaGUgKGJlc3QtZWZmb3J0KS4KICAgVGhlIHN0YXRpYyBob3N0IHNlcnZlcyB0aGlzIHdvcmtlciBmcm9tIGFzc2V0cy87IGlmIHRoZSBob3N0IGFsbG93cwogICB0aGUgd2lkZXIgc2NvcGUsIHRoZSB0cmFja2VyIHBhZ2UgaXRzZWxmIGlzIGNhY2hlZCBmb3Igb2ZmbGluZSB1c2UuCiAgIFN0dWRlbnQgcHJvZ3Jlc3MgaXMgbmV2ZXIgaW4gdGhpcyBjYWNoZSDigJQgaXQgbGl2ZXMgaW4gbG9jYWxTdG9yYWdlLiAqLwp2YXIgQ0FDSEUgPSAibmVldC10cmFja2VyLXYxLTUiOwp2YXIgVVJMUyA9IFsiLi4vIiwgIi4uL2luZGV4Lmh0bWwiLCAiYXBwbGUtdG91Y2gtaWNvbi5wbmciXTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IHJldHVybiBjYWNoZS5hZGRBbGwoVVJMUyk7IH0pCiAgICAgIC50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICAgICAgLmNhdGNoKGZ1bmN0aW9uICgpIHt9KQogICk7Cn0pOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLmZpbHRlcihmdW5jdGlvbiAoaykgeyByZXR1cm4gayAhPT0gQ0FDSEU7IH0pCiAgICAgICAgLm1hcChmdW5jdGlvbiAoaykgeyByZXR1cm4gY2FjaGVzLmRlbGV0ZShrKTsgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkuY2F0Y2goZnVuY3Rpb24gKCkge30pCiAgKTsKfSk7CnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQucmVxdWVzdC5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgLyogTmV2ZXIgY2FjaGUgdGhlIG1hbmlmZXN0IG9yIGhvbWUtc2NyZWVuIGljb25zOiB0aGV5IGNoYW5nZQogICAgIGRhaWx5IG9uIHRoZSBzZXJ2ZXIgYW5kIENocm9tZSBtdXN0IGFsd2F5cyBzZWUgdGhlIGZyZXNoCiAgICAgbmFtZS9pY29uIGZvciBpdHMgb25jZS1hLWRheSBob21lLXNjcmVlbiB1cGRhdGUgY2hlY2suICovCiAgaWYgKC9cLyhtYW5pZmVzdFwud2VibWFuaWZlc3R8aWNvbi0xOTJcLnBuZ3xpY29uLTUxMlwucG5nKShcP3wkKS8udGVzdChuZXcgVVJMKGV2ZW50LnJlcXVlc3QudXJsKS5wYXRobmFtZSkpIHJldHVybjsKICBldmVudC5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChldmVudC5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgdmFyIG5ldHdvcmsgPSBmZXRjaChldmVudC5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICBpZiAocmVzICYmIHJlcy5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQoZXZlbnQucmVxdWVzdCwgY29weSk7IH0pLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gY2FjaGVkOyB9KTsKICAgICAgcmV0dXJuIGNhY2hlZCB8fCBuZXR3b3JrOwogICAgfSkKICApOwp9KTsK",{scope:"./"}).catch(function(){});
+      navigator.serviceWorker.register("data:application/javascript;base64,LyogbmVldDIwMjd0cmFja2VyIG9mZmxpbmUgY2FjaGUgKGJlc3QtZWZmb3J0KS4KICAgVGhlIHN0YXRpYyBob3N0IHNlcnZlcyB0aGlzIHdvcmtlciBmcm9tIGFzc2V0cy87IGlmIHRoZSBob3N0IGFsbG93cwogICB0aGUgd2lkZXIgc2NvcGUsIHRoZSB0cmFja2VyIHBhZ2UgaXRzZWxmIGlzIGNhY2hlZCBmb3Igb2ZmbGluZSB1c2UuCiAgIFN0dWRlbnQgcHJvZ3Jlc3MgaXMgbmV2ZXIgaW4gdGhpcyBjYWNoZSDigJQgaXQgbGl2ZXMgaW4gbG9jYWxTdG9yYWdlLiAqLwp2YXIgQ0FDSEUgPSAibmVldC10cmFja2VyLXYxLTYiOwp2YXIgVVJMUyA9IFsiLi4vIiwgIi4uL2luZGV4Lmh0bWwiLCAiYXBwbGUtdG91Y2gtaWNvbi5wbmciXTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7IHJldHVybiBjYWNoZS5hZGRBbGwoVVJMUyk7IH0pCiAgICAgIC50aGVuKGZ1bmN0aW9uICgpIHsgcmV0dXJuIHNlbGYuc2tpcFdhaXRpbmcoKTsgfSkKICAgICAgLmNhdGNoKGZ1bmN0aW9uICgpIHt9KQogICk7Cn0pOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoImFjdGl2YXRlIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLmtleXMoKS50aGVuKGZ1bmN0aW9uIChrZXlzKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChrZXlzLmZpbHRlcihmdW5jdGlvbiAoaykgeyByZXR1cm4gayAhPT0gQ0FDSEU7IH0pCiAgICAgICAgLm1hcChmdW5jdGlvbiAoaykgeyByZXR1cm4gY2FjaGVzLmRlbGV0ZShrKTsgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkuY2F0Y2goZnVuY3Rpb24gKCkge30pCiAgKTsKfSk7CnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBpZiAoZXZlbnQucmVxdWVzdC5tZXRob2QgIT09ICJHRVQiKSByZXR1cm47CiAgLyogTmV2ZXIgY2FjaGUgdGhlIG1hbmlmZXN0IG9yIGhvbWUtc2NyZWVuIGljb25zOiB0aGV5IGNoYW5nZQogICAgIGRhaWx5IG9uIHRoZSBzZXJ2ZXIgYW5kIENocm9tZSBtdXN0IGFsd2F5cyBzZWUgdGhlIGZyZXNoCiAgICAgbmFtZS9pY29uIGZvciBpdHMgb25jZS1hLWRheSBob21lLXNjcmVlbiB1cGRhdGUgY2hlY2suICovCiAgaWYgKC9cLyhtYW5pZmVzdFwud2VibWFuaWZlc3R8aWNvbi0oMTkyfDUxMikoLXByZW1pdW0pP1wucG5nKShcP3wkKS8udGVzdChuZXcgVVJMKGV2ZW50LnJlcXVlc3QudXJsKS5wYXRobmFtZSkpIHJldHVybjsKICBldmVudC5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChldmVudC5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChjYWNoZWQpIHsKICAgICAgdmFyIG5ldHdvcmsgPSBmZXRjaChldmVudC5yZXF1ZXN0KS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICBpZiAocmVzICYmIHJlcy5vaykgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQoZXZlbnQucmVxdWVzdCwgY29weSk7IH0pLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgICAgICB9CiAgICAgICAgcmV0dXJuIHJlczsKICAgICAgfSkuY2F0Y2goZnVuY3Rpb24gKCkgeyByZXR1cm4gY2FjaGVkOyB9KTsKICAgICAgcmV0dXJuIGNhY2hlZCB8fCBuZXR3b3JrOwogICAgfSkKICApOwp9KTsK",{scope:"./"}).catch(function(){});
     }catch(e){}
   }
   render();

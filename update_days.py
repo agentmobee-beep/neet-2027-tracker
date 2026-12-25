@@ -21,9 +21,9 @@ manifest = {
     "background_color": "#0f172a",
     "theme_color": "#0f172a",
     "icons": [
-        {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-        {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-        {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+        {"src": "icon-192-premium.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+        {"src": "icon-512-premium.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+        {"src": "icon-512-premium.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
     ],
 }
 with open("manifest.webmanifest", "w") as f:
@@ -63,5 +63,6 @@ for size in (192, 512):
     d.line([size*0.36, size*0.625, size*0.64, size*0.625], fill=(212,175,55,200), width=max(2, size//170))
     d.text((size/2, size*0.705), "DAYS TO NEET", font=font(int(size*0.072)), fill=(245,197,66,255), anchor="mm")
     d.text((size/2, size*0.805), "2027", font=font(int(size*0.075)), fill=(147,161,184,255), anchor="mm")
+    img.save(f"icon-{size}-premium.png")
     img.save(f"icon-{size}.png")
 print(name)
