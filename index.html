@@ -386,6 +386,11 @@ nav.tabs button{min-height:56px}
 .pyq-opt .letter{width:22px;height:22px;font-size:13px}
 .hello b{font-size:21px}
 .wrap{padding-top:12px}
+/* Non-blocking PYQ prompt: small card above the tab bar, page behind stays tappable */
+.pyq-prompt{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(680px,calc(100vw - 24px));z-index:45;background:#16233C;border:1px solid #2A3C5E;border-radius:18px;padding:14px 16px;box-shadow:0 18px 40px -18px rgba(0,0,0,.75)}
+.pyq-prompt h2{font-size:18px;margin:0 0 2px}
+.pyq-prompt p{margin:2px 0 10px}
+.pyq-prompt .btn{min-height:48px;padding:11px 14px}
 </style>
 </head>
 <body>
@@ -983,39 +988,64 @@ function rr(ctx,x,y,w,h,r){
   ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
   ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath();
 }
+function drawSpacedText(ctx,text,cx,y,spacing){
+  var widths=[],total=0,i,w;
+  for(i=0;i<text.length;i++){ w=ctx.measureText(text[i]).width; widths.push(w); total+=w; }
+  total+=spacing*(text.length-1);
+  var x=cx-total/2, prevAlign=ctx.textAlign;
+  ctx.textAlign="left";
+  for(i=0;i<text.length;i++){ ctx.fillText(text[i],x,y); x+=widths[i]+spacing; }
+  ctx.textAlign=prevAlign;
+}
+/* Premium home-screen icon: deep navy, thin gold ring, elegant serif
+   days number, small letterspaced NEET 2027. The hosted repo's daily
+   icon generator mirrors this same design. */
 function drawDaysIcon(size,days){
   var c=document.createElement("canvas"); c.width=size; c.height=size;
   var ctx=c.getContext("2d"); if(!ctx) return "";
   var u=size/512;
-  var grad=ctx.createLinearGradient(0,0,0,size);
-  grad.addColorStop(0,"#1c2f52"); grad.addColorStop(1,"#0f172a");
+  var grad=ctx.createLinearGradient(0,0,size,size);
+  grad.addColorStop(0,"#182C50"); grad.addColorStop(.55,"#0B1220"); grad.addColorStop(1,"#060C18");
   ctx.fillStyle=grad; ctx.fillRect(0,0,size,size);
-  ctx.fillStyle="#fffdf7"; rr(ctx,96*u,88*u,320*u,304*u,36*u); ctx.fill();
-  ctx.fillStyle="#0f172a"; rr(ctx,96*u,88*u,320*u,92*u,36*u); ctx.fill();
-  ctx.fillRect(96*u,144*u,320*u,36*u);
-  ctx.fillStyle="#f5c542";
-  rr(ctx,140*u,58*u,22*u,76*u,11*u); ctx.fill();
-  rr(ctx,350*u,58*u,22*u,76*u,11*u); ctx.fill();
+  var glow=ctx.createRadialGradient(256*u,140*u,10*u,256*u,140*u,360*u);
+  glow.addColorStop(0,"rgba(217,185,106,.18)"); glow.addColorStop(1,"rgba(217,185,106,0)");
+  ctx.fillStyle=glow; ctx.fillRect(0,0,size,size);
+  /* thin double gold ring */
+  ctx.beginPath(); ctx.arc(256*u,256*u,202*u,0,Math.PI*2);
+  ctx.strokeStyle="#D4AF5E"; ctx.lineWidth=3*u; ctx.stroke();
+  ctx.beginPath(); ctx.arc(256*u,256*u,190*u,0,Math.PI*2);
+  ctx.strokeStyle="rgba(212,175,94,.42)"; ctx.lineWidth=1.2*u; ctx.stroke();
+  /* small gold diamond sitting on the ring at top */
+  ctx.beginPath(); ctx.arc(256*u,54*u,13*u,0,Math.PI*2);
+  ctx.fillStyle="#0D1830"; ctx.fill();
+  ctx.save(); ctx.translate(256*u,54*u); ctx.rotate(Math.PI/4);
+  ctx.fillStyle="#D4AF5E"; ctx.fillRect(-6*u,-6*u,12*u,12*u); ctx.restore();
   ctx.textAlign="center"; ctx.textBaseline="middle";
-  ctx.fillStyle="#f5c542";
-  ctx.font="800 "+Math.round(52*u)+"px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
-  ctx.fillText("NEET",256*u,136*u);
+  ctx.fillStyle="#D9B96A";
+  ctx.font="600 "+Math.round(33*u)+"px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
+  drawSpacedText(ctx,"NEET 2027",256*u,130*u,10*u);
   var big,small;
   if(days===null){ big="—"; small="SET DATE"; }
   else if(days>0){ big=String(days); small=(days===1?"DAY LEFT":"DAYS LEFT"); }
   else if(days===0){ big="0"; small="NEET TODAY"; }
   else { big="✓"; small="NEET DONE"; }
-  var bigSize=big.length>=4?118:(big.length===3?150:190);
-  ctx.fillStyle="#131e33";
-  ctx.font="800 "+Math.round(bigSize*u)+"px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
-  ctx.fillText(big,256*u,262*u);
-  ctx.fillStyle="#0e7569";
-  ctx.font="800 "+Math.round(40*u)+"px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
-  ctx.fillText(small,256*u,352*u);
-  for(var i=0;i<5;i++){
-    ctx.beginPath(); ctx.fillStyle=(i===2?"#f5c542":"#f7f2e3");
-    ctx.arc((176+i*40)*u,438*u,9*u,0,Math.PI*2); ctx.fill();
-  }
+  var bigSize=big.length>=4?132:(big.length===3?196:(big.length===2?238:258));
+  ctx.fillStyle="#F7F1DE";
+  ctx.shadowColor="rgba(0,0,0,.4)"; ctx.shadowBlur=18*u; ctx.shadowOffsetY=6*u;
+  ctx.font="500 "+Math.round(bigSize*u)+"px Georgia,'Times New Roman',serif";
+  ctx.fillText(big,256*u,268*u);
+  ctx.shadowColor="transparent"; ctx.shadowBlur=0; ctx.shadowOffsetY=0;
+  /* hairline divider with centre diamond */
+  ctx.strokeStyle="rgba(212,175,94,.55)"; ctx.lineWidth=2*u;
+  ctx.beginPath();
+  ctx.moveTo(178*u,374*u); ctx.lineTo(240*u,374*u);
+  ctx.moveTo(272*u,374*u); ctx.lineTo(334*u,374*u);
+  ctx.stroke();
+  ctx.save(); ctx.translate(256*u,374*u); ctx.rotate(Math.PI/4);
+  ctx.fillStyle="#D4AF5E"; ctx.fillRect(-5*u,-5*u,10*u,10*u); ctx.restore();
+  ctx.fillStyle="#CBB27A";
+  ctx.font="700 "+Math.round(27*u)+"px system-ui,-apple-system,'Segoe UI',Roboto,sans-serif";
+  drawSpacedText(ctx,small,256*u,410*u,7*u);
   try{ return c.toDataURL("image/png"); }catch(e){ return ""; }
 }
 function setLink(rel,href,sizes){
@@ -2493,25 +2523,17 @@ function pyqPromptHtml(){
   var body;
   if(set){
     var a=pyqAttempt(c.id);
-    body='<h2 style="font-size:22px">'+(isFullyDone(c.id)?"Chapter fully complete! 🎉 3/3":"Chapter done ✓ "+goalCount(c.id)+"/3 goals")+"</h2>"
-      +'<p><b>'+esc(c.name)+'</b> — Chapter done ticked. Now 9 quick PYQs?</p>'
-      +'<p class="muted">Real NEET previous-year questions, tagged by year. '
-      +'9 questions, <b>9 minutes</b> — real NEET pace (1 minute per question). '
-      +'Marking: +4 correct, −1 wrong, 0 skipped. Answers at the end, like a computer-based test.</p>'
-      +(a?'<p class="small muted">Last attempt: '+a.correct+'/9 correct · '+a.score+'/36 · '+fmtDate(a.date)+'</p>':"")
+    body='<h2>Chapter done ✓ Now 9 quick PYQs?</h2>'
+      +'<p class="muted"><b>'+esc(c.name)+'</b> · 9 real NEET PYQs, 9 minutes, +4 / −1.'
+      +(a?' Last: '+a.correct+'/9 correct · '+a.score+'/36.':"")+'</p>'
       +'<div class="btn-row"><button class="btn" data-act="pyq-start" data-arg="'+c.id+'">Start 9 PYQs</button>'
       +'<button class="btn secondary" data-act="pyq-later">Later</button></div>';
   } else {
-    body='<h2 style="font-size:22px">'+(isFullyDone(c.id)?"Chapter fully complete! 🎉 3/3":"Chapter done ✓ "+goalCount(c.id)+"/3 goals")+"</h2>"
-      +'<p><b>'+esc(c.name)+'</b> — Chapter done ticked.</p>'
-      +'<p class="note">Verified PYQs for this chapter are being added. '
-      +'We only add genuine, tagged NEET questions — no practice questions labelled as PYQ.</p>'
-      +'<button class="btn" data-act="pyq-later">Okay</button>';
+    body='<h2>Chapter done ✓</h2>'
+      +'<p class="muted"><b>'+esc(c.name)+'</b> ticked. Verified PYQs for this chapter are being added.</p>'
+      +'<button class="btn secondary" data-act="pyq-later">Okay</button>';
   }
-  return '<div class="overlay"><div class="sheet" role="dialog" aria-label="Chapter complete">'
-    +body
-    +'<button class="link-btn" data-act="pyq-undo-tick" data-arg="'+c.id+'" style="width:100%">Undo tick</button>'
-    +"</div></div>";
+  return '<div class="pyq-prompt" role="dialog" aria-label="Chapter done. Start 9 quick PYQs?">'+body+"</div>";
 }
 var pyqInterval=null;
 function pyqStart(id){
@@ -2799,18 +2821,13 @@ document.addEventListener("click",function(ev){
   else if(act==="simple-filter"){ ui.simpleFilter=arg; render(); }
   else if(act==="simple-collapse"){ ui.simpleCollapsed[arg]=!ui.simpleCollapsed[arg]; render(); }
   else if(act==="goal-tick"){
+    /* Single click saves the tick, single click again unsaves it.
+       No popup, no toast, no confirmation. */
     var goalId=val, wasOn=!!goalsOf(arg)[goalId];
-    var chName=chapterById[arg]?chapterById[arg].name:"Chapter";
-    var goalLabel=(GOALS.filter(function(x){return x.id===goalId;})[0]||{}).label||goalId;
-    var afterCount=goalCount(arg)+(wasOn?-1:1);
-    var label=wasOn
-      ? goalLabel+" unticked — "+chName+" is now "+afterCount+"/3."
-      : (afterCount===3
-          ? chName+" fully complete ✓ 3/3 goals done."
-          : goalLabel+" done ✓ "+chName+" is now "+afterCount+"/3."
-            +(goalId==="chapter"?" Revision date set.":""));
-    withUndo(label,function(){ setGoal(arg,goalId,!wasOn); });
-    if(!wasOn&&goalId==="chapter"){ ui.pyqPrompt=arg; document.getElementById("toast").innerHTML=""; renderOverlay(); }
+    setGoal(arg,goalId,!wasOn);
+    if(wasOn&&goalId==="chapter"&&ui.pyqPrompt===arg) ui.pyqPrompt=null;
+    save(); render();
+    if(!wasOn&&goalId==="chapter"){ ui.pyqPrompt=arg; renderOverlay(); }
   }
   else if(act==="syllabus-subject"){ ui.syllabusSubject=arg; ui.unitExpanded=null; render(); }
   else if(act==="unit-expand"){ ui.unitExpanded=(ui.unitExpanded===arg?null:arg); render(); }
@@ -2829,13 +2846,6 @@ document.addEventListener("click",function(ev){
   }
   else if(act==="pyq-start"){ pyqStart(arg); }
   else if(act==="pyq-later"){ ui.pyqPrompt=null; renderOverlay(); }
-  else if(act==="pyq-undo-tick"){
-    ui.pyqPrompt=null;
-    if(undoSnapshot){
-      try{ state=migrate(JSON.parse(undoSnapshot)); }catch(e){}
-      undoSnapshot=null; save(); render(); toast("Undone.");
-    } else renderOverlay();
-  }
   else if(act==="pyq-answer"){
     if(ui.pyqTest&&!ui.pyqTest.submitted){
       ui.pyqTest.answers[ui.pyqTest.idx]=num(arg);
